@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ngdinhanh/unitylab",
+  "title": "UnityLab",
+  "description": "Free Apache-2.0 Unity MCP server & 0.1s live Hot Reload for Claude, Codex, Gemini, and Cursor.",
+  "version": "1.2.0",
+  "websiteUrl": "https://ngdinhanh.github.io/UnityLab/",
+  "repository": {
+    "url": "https://github.com/ngdinhanh/UnityLab",
+    "source": "github"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "transports": ["stdio"],
+      "platforms": ["windows-x64"],
+      "unityVersions": ["2021.3", "2022.3", "6000.x"],
+      "toolsCount": 39,
+      "compactToolsCount": 22,
+      "license": "Apache-2.0",
+      "releaseUrl": "https://github.com/ngdinhanh/UnityLab/releases/latest",
+      "openupm": "com.unitylab.bridge"
+    }
+  }
+}

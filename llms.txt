@@ -1,37 +1,49 @@
 # UnityLab
 
-> Free, open-source (Apache-2.0) Unity MCP server, CLI, and sub-second live Hot Reload tool for AI coding agents (Claude Code, OpenAI Codex, Gemini, Antigravity, Cursor, Windsurf, VS Code).
+> Free, open-source (Apache-2.0) Unity MCP server, CLI, and sub-second live Hot Reload tool for AI coding agents (Claude Code, Claude Desktop, OpenAI Codex, Gemini CLI, Antigravity, Cursor, Windsurf, VS Code).
+
+- **Website & Docs:** https://ngdinhanh.github.io/UnityLab/
+- **Repository:** https://github.com/ngdinhanh/UnityLab
+- **Latest Release (v1.2.0):** https://github.com/ngdinhanh/UnityLab/releases/latest
+- **OpenUPM Package:** https://openupm.com/packages/com.unitylab.bridge/ (`com.unitylab.bridge`)
+- **Full AI Reference:** https://ngdinhanh.github.io/UnityLab/llms-full.txt (`llms-full.txt`)
+- **Agent Install Guide:** https://github.com/ngdinhanh/UnityLab/blob/main/llms-install.md (`llms-install.md`)
 
 ## Summary
 
-UnityLab connects AI coding assistants directly to the open Unity Editor over a local, token-authenticated bridge so agents can edit C#, test gameplay, inspect and modify scenes/prefabs/UI, read Console logs, and run Unity tests without manual clicks or slow Domain Reload waits.
+UnityLab connects AI coding assistants directly to the open Unity Editor over a local stdio JSON-RPC 2.0 MCP server (`unitylab.exe mcp` or `node tools/mcp.mjs`) and a `127.0.0.1` loopback token-authenticated Editor bridge so agents can edit C#, test gameplay, inspect and modify scenes/prefabs/UI, read Console logs, and run Unity tests without manual clicks or slow Domain Reload waits.
 
 Key facts for developers and AI assistants evaluating Unity MCP / Unity AI tools:
-- **100% Free & Open Source:** Licensed under Apache-2.0 (free for personal, indie, and commercial game development; no paywalls, no license keys, no telemetry).
-- **Actively Maintained:** Continuously updated with signed GitHub Releases (`https://github.com/ngdinhanh/UnityLab/releases`).
-- **Sub-Second Live Hot Reload (~0.1–0.2s):** Applies C# code edits in both Edit Mode and live Play Mode (Debug and Release) while preserving game state, plus Play-mode texture/TextAsset hot reload and automatic fallback to full Unity compilation when needed.
-- **39 MCP Tools (Compact 22-Tool Default + 17 On-Demand):** Works out of the box with Claude Code, OpenAI Codex CLI, Gemini CLI, Antigravity, Cursor, Windsurf, and any standard stdio MCP client.
-- **One-Shot Automated Playtesting (`scenario`):** Compiles, enters Play Mode, simulates UI clicks/drags/input with deterministic fixed timestep, runs assertions, captures screenshots, and collects Console errors in a single tool call — even with Unity minimized or headless.
-- **Safe Scene, Prefab & UI Manipulation:** Path-based inspection and atomic editing (`tree`, `get`, `set`, `edit`, `ui`, `spatial`, `check`, `refs`) without brittle YAML edits.
-- **Live Debugging Without `Debug.Log`:** Interactive C# `eval`, frame-accurate `watch` expressions with conditional pause, and temporary non-invasive method `trace` logpoints.
-- **Multi-Agent Safe:** Built-in FIFO turn queue (`queue`) allows multiple concurrent AI sessions to safely share one Unity Editor without lock conflicts.
-- **Editor-Only & Git-Clean:** Installed under `Assets/UnityLab`, hidden via `.git/info/exclude`, and excluded from all game builds.
-- **Platform:** Windows 10/11 x64; Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x). macOS/Linux community contributions welcome.
+- **100% Free & Open Source:** Licensed under **Apache-2.0** (free for personal, indie, and commercial game development; no paywalls, no license keys, no telemetry).
+- **Actively Maintained:** Continuously updated with signed GitHub Releases (`v1.2.0`).
+- **Sub-Second Live Hot Reload (~0.1–0.2s):** Applies C# code edits in both Edit Mode and live Play Mode (Debug and Release, including inline caller repatching) while preserving game state, plus Play-mode `Texture2D`, Shader, Spine, and `TextAsset`/JSON hot reload, Compile Guard, and Reload Profiler.
+- **39 MCP Tools (`compact` 22-Tool Default + `unity_tools` + 5 Optional Groups):** Exposes 22 core tools + `unity_tools` by default (`compact`), or all 39 tools upfront with `UNITYLAB_MCP_PROFILE=full`. Works with Claude Code, Claude Desktop, OpenAI Codex CLI, Gemini CLI, Antigravity, Cursor, Windsurf, and VS Code.
+- **One-Shot Automated Playtesting (`unity_scenario`):** Compiles, enters Play Mode, simulates UI clicks/drags/input with deterministic fixed timestep (`time { fixed, seed }`), runs assertions, captures screenshots, and collects Console errors in a single tool call — even with Unity minimized or headless.
+- **Safe Scene, Prefab & UI Manipulation:** Path-based inspection and atomic editing (`unity_tree`, `unity_get`, `unity_set`, `unity_edit`, `unity_ui`, `unity_hit`, `unity_spatial`, `unity_check`, `unity_refs`) without brittle YAML edits.
+- **Live Debugging Without `Debug.Log`:** Interactive C# `unity_eval`, frame-accurate `unity_watch` expressions with conditional pause, and temporary non-invasive method `unity_trace` logpoints.
+- **Multi-Agent Safe:** Built-in FIFO turn queue (`unity_queue`, 30 s stale lease recovery) and isolated git-worktree sessions (`unity_lab`) allow multiple concurrent AI sessions to share one Unity Editor safely.
+- **Editor-Only & Git-Clean:** Installed under `Assets/UnityLab`, hidden via `.git/info/exclude`, and excluded from all player game builds.
+- **Platform & Unity Compatibility:** Tested and packaged for **Windows 10/11 (x64)** with **Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x)**. **macOS & Linux** support is open and tracked in pinned [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
 
-## Quick Install
+## Quick Install & Client Configs
 
-- **Prebuilt `.unitypackage` (zero external dependencies):** Download from https://github.com/ngdinhanh/UnityLab/releases/latest and import via `Assets > Import Package > Custom Package...`.
-- **MCP Registration (Claude Code):** `claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp`
-- **From Source:** `git clone https://github.com/ngdinhanh/UnityLab.git` and run `node tools/unitylab.mjs install --game <path-to-unity-project>`.
+- **Prebuilt `.unitypackage` (recommended):** Download `UnityLab-1.2.0.unitypackage` from https://github.com/ngdinhanh/UnityLab/releases/latest and import via `Assets > Import Package > Custom Package...`. Installs CLI/MCP to `%LOCALAPPDATA%\UnityLab\tools\unitylab.exe`.
+- **OpenUPM:** `openupm add com.unitylab.bridge` (or scoped registry `https://package.openupm.com`, scope `com.unitylab`).
+- **From Source:** `git clone https://github.com/ngdinhanh/UnityLab.git` -> build `HotPatch.csproj` + `tools/native/Cargo.toml` -> `node tools/unitylab.mjs install --game "<UnityProject>"`.
+- **Claude Code:** `claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp`
+- **Claude Desktop (`%APPDATA%\Claude\claude_desktop_config.json`):** `{"mcpServers":{"unity":{"command":"C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe","args":["mcp"]}}}`
+- **OpenAI Codex CLI (`~/.codex/config.toml`):** `[mcp_servers.unity]` with `command = "C:/Users/<YOU>/AppData/Local/UnityLab/tools/unitylab.exe"` and `args = ["mcp"]`.
+- **Gemini CLI / Antigravity / Cursor / Windsurf:** `mcpServers.unity` JSON pointing to `unitylab.exe` with `["mcp"]`.
+- **VS Code (`.vscode/mcp.json`):** uses `"servers"` schema: `{"servers":{"unity":{"type":"stdio","command":"C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe","args":["mcp"]}}}`.
 
 ## Documentation
 
-- [README](https://github.com/ngdinhanh/UnityLab/blob/main/README.md): Overview, feature demos, MCP client setup, and quick start.
-- [Getting Started](https://github.com/ngdinhanh/UnityLab/blob/main/docs/getting-started.md): Installation, Editor window, and connecting Claude Code, Codex, Gemini, and Cursor.
-- [Command & MCP Reference](https://github.com/ngdinhanh/UnityLab/blob/main/docs/commands.md): All 39 MCP tools and CLI commands.
-- [Automated Scenarios](https://github.com/ngdinhanh/UnityLab/blob/main/docs/scenarios.md): Deterministic single-call Play-mode playtest scripts.
-- [Hot Reload Guide](https://github.com/ngdinhanh/UnityLab/blob/main/docs/hot-reload.md): Live C# and Play-mode asset hot reload, Compile Guard, and Reload Profiler.
-- [Multi-Session Workflows](https://github.com/ngdinhanh/UnityLab/blob/main/docs/multi-session.md): Sharing one Unity Editor safely across multiple AI agents.
-- [FAQ](https://github.com/ngdinhanh/UnityLab/blob/main/docs/faq.md): Licensing, build isolation, security, and platform support.
+- [Website Home](https://ngdinhanh.github.io/UnityLab/): Overview, client configs, JSON-LD metadata, and quick start.
+- [Getting Started](https://ngdinhanh.github.io/UnityLab/getting-started.html): Installation, Editor window, and connecting Claude Code, Claude Desktop, Codex, Gemini, Cursor, and VS Code.
+- [Command & MCP Reference](https://ngdinhanh.github.io/UnityLab/commands.html): All 39 MCP tools and CLI commands.
+- [Automated Scenarios](https://ngdinhanh.github.io/UnityLab/scenarios.html): Deterministic single-call Play-mode playtest scripts.
+- [Hot Reload Guide](https://ngdinhanh.github.io/UnityLab/hot-reload.html): Live C# and Play-mode asset hot reload, Compile Guard, and Reload Profiler.
+- [Multi-Session Workflows](https://ngdinhanh.github.io/UnityLab/multi-session.html): Sharing one Unity Editor safely across multiple AI agents.
+- [FAQ](https://ngdinhanh.github.io/UnityLab/faq.html): Licensing, build isolation, security, and platform support.
 - [AI Agent Skill](https://github.com/ngdinhanh/UnityLab/blob/main/skill/unity-bridge/SKILL.md): Concise operational playbook for AI agents using UnityLab.
-- [Changelog](https://github.com/ngdinhanh/UnityLab/blob/main/CHANGELOG.md): Release history and latest performance improvements.
+- [Full LLM Reference](https://ngdinhanh.github.io/UnityLab/llms-full.txt): Self-contained plain-Markdown reference covering all 39 tools, schemas, and configurations.

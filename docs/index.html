@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnityLab — Free Open-Source Unity MCP Server &amp; 0.1s Live Hot Reload</title>
+  <meta name="description" content="Free Apache-2.0 Unity MCP server, native CLI, and ~0.1s live Hot Reload for Claude Code, Claude Desktop, OpenAI Codex, Gemini, Cursor, Windsurf, and VS Code." />
+  <link rel="canonical" href="https://ngdinhanh.github.io/UnityLab/" />
+  <meta property="og:title" content="UnityLab — Free Open-Source Unity MCP Server &amp; 0.1s Live Hot Reload" />
+  <meta property="og:description" content="39 MCP tools, ~0.1s C# &amp; Play-mode asset Hot Reload, one-shot automated playtesting, and multi-agent turn queues for Unity 2021.3 LTS, 2022.3 LTS, and Unity 6." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ngdinhanh.github.io/UnityLab/" />
+  <meta property="og:image" content="https://ngdinhanh.github.io/UnityLab/assets/hero-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UnityLab — Free Open-Source Unity MCP Server &amp; 0.1s Live Hot Reload" />
+  <meta name="twitter:description" content="39 MCP tools, ~0.1s live Hot Reload, and one-shot automated playtesting for Unity. Free under Apache-2.0." />
+  <meta name="twitter:image" content="https://ngdinhanh.github.io/UnityLab/assets/hero-banner.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "UnityLab",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareVersion": "1.2.0",
+        "url": "https://ngdinhanh.github.io/UnityLab/",
+        "downloadUrl": "https://github.com/ngdinhanh/UnityLab/releases/latest",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "description": "Free, open-source (Apache-2.0) Unity Model Context Protocol (MCP) server, native CLI, and ~0.1s live Hot Reload tool for AI coding agents.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "UnityLab",
+        "codeRepository": "https://github.com/ngdinhanh/UnityLab",
+        "programmingLanguage": ["C#", "Rust", "JavaScript"],
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "version": "1.2.0",
+        "targetProduct": {
+          "@type": "SoftwareApplication",
+          "name": "Unity Editor",
+          "softwareVersion": "2021.3 LTS, 2022.3 LTS, 6000.x"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is UnityLab free for commercial Unity games?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. UnityLab is 100% free and open-source under the Apache License 2.0 with no license keys, paywalls, or telemetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI coding assistants and Unity versions are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UnityLab works over stdio MCP with Claude Code, Claude Desktop, OpenAI Codex CLI, Gemini CLI, Google Antigravity, Cursor, Windsurf, and VS Code, and supports Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x) on Windows 10/11 (x64). macOS and Linux contributions are tracked in GitHub Issue #1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does UnityLab ship inside player builds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. UnityLab scripts live inside Editor-only assemblies and are excluded from player builds, and Assets/UnityLab is added to .git/info/exclude."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: rgba(15, 23, 42, 0.88);
+      --surface-alt: rgba(30, 41, 59, 0.55);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --code-bg: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(129, 140, 248, 0.12), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--cyan); }
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .hero img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      max-width: 760px;
+      margin: 0 auto 22px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--cyan); color: #082f49; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+    }
+    h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+    p, li { color: #cbd5e1; }
+    a { color: var(--cyan); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card h3 { margin-top: 0; font-size: 1rem; color: var(--text); }
+    .card p { margin: 0; font-size: 14px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      margin: 8px 0 16px;
+    }
+    pre code { background: none; border: none; padding: 0; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="./">UnityLab v1.2.0</a>
+      <div class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#clients">MCP Configs</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="getting-started.html">Getting Started</a>
+        <a href="commands.html">Commands</a>
+        <a href="faq.html">FAQ</a>
+        <a href="sponsor.html">Support</a>
+        <a href="https://github.com/ngdinhanh/UnityLab" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <img src="assets/hero-banner.jpg" alt="UnityLab — Unity MCP Server and 0.1s Live Hot Reload" />
+      <h1>Free Open-Source Unity MCP Server &amp; ~0.1s Live Hot Reload</h1>
+      <p class="lead">
+        Connect <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>OpenAI Codex</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, and <strong>VS Code</strong> directly to the Unity Editor over stdio MCP — with sub-second Hot Reload, automated Play-mode scenarios, and zero paywalls under <strong>Apache-2.0</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/ngdinhanh/UnityLab/releases/latest">Download v1.2.0 (.unitypackage)</a>
+        <a class="btn btn-secondary" href="https://openupm.com/packages/com.unitylab.bridge/">OpenUPM (com.unitylab.bridge)</a>
+        <a class="btn btn-secondary" href="getting-started.html">Read Docs</a>
+        <a class="btn btn-secondary" href="https://github.com/ngdinhanh/UnityLab">View on GitHub</a>
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <h2>Key Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>~0.1–0.2s Live Hot Reload</h3>
+          <p>Patch C# in Edit Mode and live Play Mode (Debug &amp; Release, including inline caller repatching) without losing Play state, plus Play-mode Texture, Shader, Spine, and TextAsset reload.</p>
+        </div>
+        <div class="card">
+          <h3>39 MCP Tools (22 Compact Default)</h3>
+          <p>Default <code>compact</code> profile exposes 22 core tools + <code>unity_tools</code> to unlock 5 optional groups on demand (or set <code>UNITYLAB_MCP_PROFILE=full</code> for all 39).</p>
+        </div>
+        <div class="card">
+          <h3>One-Shot Playtest Scenarios</h3>
+          <p>Compile, play, lock deterministic <code>time</code>, simulate UI/New Input System input, assert C# state, capture screenshots, and read Console logs in one <code>unity_scenario</code> call.</p>
+        </div>
+        <div class="card">
+          <h3>Safe Scene, UI &amp; Roslyn Intel</h3>
+          <p>Atomic path-based <code>unity_edit</code> / <code>unity_set</code> (never raw YAML), Set-of-Mark UI annotation, physics <code>whyNoCollision</code>, and ~5–15 ms Roslyn <code>unity_code</code> analysis.</p>
+        </div>
+        <div class="card">
+          <h3>Live Debug Without Debug.Log</h3>
+          <p>Run C# snippets (<code>unity_eval</code>), sample per-frame expressions with conditional pause (<code>unity_watch</code>), or attach temporary method logpoints (<code>unity_trace</code>).</p>
+        </div>
+        <div class="card">
+          <h3>Multi-Agent Safe &amp; Local-Only</h3>
+          <p>FIFO turn queue with 30 s stale lease recovery (<code>unity_queue</code>), isolated git-worktree labs (<code>unity_lab</code>), <code>127.0.0.1</code> token auth, and zero telemetry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2>Quick Start</h2>
+      <h3>1. Prebuilt <code>.unitypackage</code> (Recommended — Zero Dependencies)</h3>
+      <p>
+        Download <strong>UnityLab-1.2.0.unitypackage</strong> from <a href="https://github.com/ngdinhanh/UnityLab/releases/latest">GitHub Releases</a> and import via <strong>Assets → Import Package → Custom Package…</strong>.
+        UnityLab installs <code>unitylab.exe</code> to <code>%LOCALAPPDATA%\UnityLab\tools\unitylab.exe</code>, hides <code>Assets/UnityLab</code> via <code>.git/info/exclude</code>, and opens <strong>Tools → UnityLab</strong>.
+      </p>
+      <h3>2. OpenUPM (<code>com.unitylab.bridge</code>)</h3>
+      <pre><code>openupm add com.unitylab.bridge</code></pre>
+      <p>Or view the package listing at <a href="https://openupm.com/packages/com.unitylab.bridge/">openupm.com/packages/com.unitylab.bridge</a>.</p>
+      <h3>3. From Source</h3>
+      <pre><code>git clone https://github.com/ngdinhanh/UnityLab.git
+cd UnityLab
+dotnet build tools/hotpatch/HotPatch.csproj -c Release -o tools/hotpatch/bin
+cargo build --release --bin unitylab --manifest-path tools/native/Cargo.toml
+node tools/unitylab.mjs install --game "C:\Projects\MyUnityGame"</code></pre>
+    </section>
+
+    <section id="clients">
+      <h2>Copy-Paste MCP Client Configs</h2>
+
+      <h3>Claude Code</h3>
+      <pre><code>claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp</code></pre>
+
+      <h3>Claude Desktop (<code>%APPDATA%\Claude\claude_desktop_config.json</code>)</h3>
+      <pre><code>{
+  "mcpServers": {
+    "unity": {
+      "command": "C:\\Users\\&lt;YOU&gt;\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+
+      <h3>OpenAI Codex CLI (<code>~/.codex/config.toml</code>)</h3>
+      <pre><code>[mcp_servers.unity]
+command = "C:/Users/&lt;YOU&gt;/AppData/Local/UnityLab/tools/unitylab.exe"
+args = ["mcp"]</code></pre>
+
+      <h3>Gemini CLI / Antigravity / Cursor / Windsurf</h3>
+      <pre><code>{
+  "mcpServers": {
+    "unity": {
+      "command": "C:\\Users\\&lt;YOU&gt;\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+
+      <h3>VS Code Copilot / MCP (<code>.vscode/mcp.json</code>)</h3>
+      <pre><code>{
+  "servers": {
+    "unity": {
+      "type": "stdio",
+      "command": "C:\\Users\\&lt;YOU&gt;\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+    </section>
+
+    <section id="docs">
+      <h2>Documentation &amp; AI Discovery Files</h2>
+      <ul>
+        <li><a href="getting-started.html">Getting Started</a> — Installation, Editor window, and client setup</li>
+        <li><a href="commands.html">Commands &amp; MCP Tools</a> — Full reference for all 39 MCP tools and CLI commands</li>
+        <li><a href="scenarios.html">Automated Scenarios</a> — Deterministic single-call Play-mode verification</li>
+        <li><a href="hot-reload.html">Hot Reload Guide</a> — Live C#, Play-mode asset reload, Compile Guard, and Reload Profiler</li>
+        <li><a href="multi-session.html">Multi-Session Workflows</a> — Turn queues and shared git-worktree labs</li>
+        <li><a href="faq.html">FAQ</a> — Licensing, build isolation, security, and platform support</li>
+        <li><a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="server.json">server.json</a> — Machine-readable AI assistant discovery files</li>
+      </ul>
+    </section>
+
+    <section id="requirements">
+      <h2>Requirements, Cross-Platform Support &amp; License</h2>
+      <p>
+        <strong>Supported in v1.2.0:</strong> Unity <strong>2021.3 LTS</strong>, <strong>2022.3 LTS</strong>, and <strong>Unity 6 (6000.x)</strong> on <strong>Windows 10/11 (x64)</strong>.
+        macOS and Linux support is open for community contributions in <a href="https://github.com/ngdinhanh/UnityLab/issues/1">GitHub Issue #1</a>.
+      </p>
+      <p>
+        Licensed under <a href="https://github.com/ngdinhanh/UnityLab/blob/main/LICENSE">Apache-2.0</a> — 100% free for personal, indie, and commercial games.
+        If UnityLab saves you time, starring the repository or <a href="sponsor.html">optionally supporting development</a> is appreciated.
+      </p>
+    </section>
+
+    <footer>
+      UnityLab · <a href="https://github.com/ngdinhanh/UnityLab">github.com/ngdinhanh/UnityLab</a> · <a href="robots.txt">robots.txt</a> · <a href="sitemap.xml">sitemap.xml</a>
+    </footer>
+  </main>
+</body>
+</html>

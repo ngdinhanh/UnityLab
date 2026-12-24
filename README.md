@@ -12,7 +12,7 @@
 [![CI](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml/badge.svg)](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml)
 [![Releases](https://img.shields.io/github/v/release/ngdinhanh/UnityLab?label=Release&color=0ea5e9)](https://github.com/ngdinhanh/UnityLab/releases)
 
-[Demos](#demos) · [Highlights](#highlights) · [Quick Start](#quick-start) · [Connect AI](#connect-your-ai) · [Docs](docs/getting-started.md) · [Support](SPONSORS.md)
+[Demos](#demos) · [Highlights](#highlights) · [Quick Start](#quick-start) · [Connect AI](#connect-your-ai) · [Website & Docs](https://ngdinhanh.github.io/UnityLab/) · [Support](SPONSORS.md)
 
 </div>
 
@@ -68,7 +68,14 @@ Compile, Play, click UI, step deterministic frames, assert gameplay values, capt
 2. In Unity, import via **Assets → Import Package → Custom Package…** (or double-click the file).
 3. UnityLab installs its local tools automatically, keeps your repo clean via `.git/info/exclude`, and opens **Tools → UnityLab** for 1-click AI client setup.
 
-### 2. From Source
+### 2. OpenUPM (`com.unitylab.bridge`)
+
+```bash
+openupm add com.unitylab.bridge
+```
+Or install from the [OpenUPM package page](https://openupm.com/packages/com.unitylab.bridge/) (`https://package.openupm.com`, scope `com.unitylab`).
+
+### 3. From Source
 
 ```bash
 git clone https://github.com/ngdinhanh/UnityLab.git
@@ -87,6 +94,18 @@ node tools/unitylab.mjs install --game "C:\Projects\MyUnityGame"
 claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp
 ```
 
+**Claude Desktop** (`%APPDATA%\Claude\claude_desktop_config.json`)
+```json
+{
+  "mcpServers": {
+    "unity": {
+      "command": "C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
 **OpenAI Codex CLI** (`~/.codex/config.toml`)
 ```toml
 [mcp_servers.unity]
@@ -94,11 +113,24 @@ command = "C:/Users/<YOU>/AppData/Local/UnityLab/tools/unitylab.exe"
 args = ["mcp"]
 ```
 
-**Gemini CLI / Antigravity / Cursor / Windsurf / VS Code**
+**Gemini CLI / Antigravity / Cursor / Windsurf**
 ```json
 {
   "mcpServers": {
     "unity": {
+      "command": "C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+**VS Code (Copilot / MCP)** (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "unity": {
+      "type": "stdio",
       "command": "C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
       "args": ["mcp"]
     }
@@ -112,8 +144,8 @@ args = ["mcp"]
 
 ## Requirements & Docs
 
-- **Supported:** Unity 2021.3 LTS, 2022.3 LTS, and **Unity 6 (6000.x)** on **Windows 10/11 (x64)**. *(macOS & Linux contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md)!)*
-- **Docs:** [Getting Started](docs/getting-started.md) · [Commands & MCP Tools](docs/commands.md) · [Scenarios](docs/scenarios.md) · [Hot Reload](docs/hot-reload.md) · [Multi-Session](docs/multi-session.md) · [FAQ](docs/faq.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+- **Supported:** Unity 2021.3 LTS, 2022.3 LTS, and **Unity 6 (6000.x)** on **Windows 10/11 (x64)**. *(macOS & Linux contributions welcome — see [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1) and [CONTRIBUTING.md](CONTRIBUTING.md)!)*
+- **Docs:** [Website](https://ngdinhanh.github.io/UnityLab/) · [Getting Started](docs/getting-started.md) · [Commands & MCP Tools](docs/commands.md) · [Scenarios](docs/scenarios.md) · [Hot Reload](docs/hot-reload.md) · [Multi-Session](docs/multi-session.md) · [FAQ](docs/faq.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [llms.txt](llms.txt)
 
 ---
 

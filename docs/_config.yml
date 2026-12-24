@@ -1,0 +1,17 @@
+title: UnityLab
+description: Free Apache-2.0 Unity MCP server and ~0.1s live Hot Reload for AI coding agents.
+url: "https://ngdinhanh.github.io"
+baseurl: "/UnityLab"
+markdown: kramdown
+include:
+  - llms.txt
+  - llms-full.txt
+  - robots.txt
+  - sitemap.xml
+  - server.json
+defaults:
+  - scope:
+      path: ""
+      type: "pages"
+    values:
+      layout: "default"

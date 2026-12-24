@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} — UnityLab{% else %}UnityLab Documentation{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} — UnityLab{% else %}UnityLab Documentation{% endif %}" />
+  <meta property="og:description" content="{{ page.description | default: site.description }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  <meta property="og:image" content="https://ngdinhanh.github.io/UnityLab/assets/hero-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% if page.title %}{{ page.title }} — UnityLab{% else %}UnityLab Documentation{% endif %}" />
+  <meta name="twitter:description" content="{{ page.description | default: site.description }}" />
+  <meta name="twitter:image" content="https://ngdinhanh.github.io/UnityLab/assets/hero-banner.jpg" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --code-bg: #020617;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    main {
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    h1, h2, h3 {
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin-top: 1.6em;
+    }
+    h1:first-child { margin-top: 0; }
+    a { color: var(--cyan); }
+    p, li { color: #e2e8f0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text);
+    }
+    blockquote {
+      margin: 16px 0;
+      padding: 10px 16px;
+      border-left: 3px solid var(--cyan);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 0 8px 8px 0;
+    }
+    footer {
+      max-width: 920px;
+      margin: 0 auto 40px;
+      padding: 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 640px) {
+      main { margin: 16px; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="{{ '/' | relative_url }}">UnityLab</a>
+      <div class="nav-links">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/getting-started.html' | relative_url }}">Getting Started</a>
+        <a href="{{ '/commands.html' | relative_url }}">Commands</a>
+        <a href="{{ '/scenarios.html' | relative_url }}">Scenarios</a>
+        <a href="{{ '/hot-reload.html' | relative_url }}">Hot Reload</a>
+        <a href="{{ '/multi-session.html' | relative_url }}">Multi-Session</a>
+        <a href="{{ '/faq.html' | relative_url }}">FAQ</a>
+        <a href="{{ '/sponsor.html' | relative_url }}">Support</a>
+        <a href="https://github.com/ngdinhanh/UnityLab" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer>
+    Free &amp; open-source under <a href="https://github.com/ngdinhanh/UnityLab/blob/main/LICENSE">Apache-2.0</a> ·
+    Windows 10/11 (x64) · <a href="https://github.com/ngdinhanh/UnityLab/issues/1">macOS &amp; Linux (Issue #1)</a> ·
+    <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a> ·
+    <a href="{{ '/llms-full.txt' | relative_url }}">llms-full.txt</a> ·
+    <a href="{{ '/sponsor.html' | relative_url }}">Support</a>
+  </footer>
+</body>
+</html>

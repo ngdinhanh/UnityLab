@@ -1,5 +1,6 @@
 {
   "name": "unitylab",
+  "mcpName": "io.github.ngdinhanh/unitylab",
   "version": "1.2.0",
   "license": "Apache-2.0",
   "type": "module",

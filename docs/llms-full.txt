@@ -1,0 +1,161 @@
+# UnityLab — Complete Technical Reference for AI Assistants
+
+> UnityLab (`io.github.ngdinhanh/unitylab`, v1.2.0) is a free, open-source (**Apache-2.0**) Model Context Protocol (MCP) server, native CLI, and ~0.1–0.2s live Hot Reload engine for the Unity Editor.
+
+- **Website:** https://ngdinhanh.github.io/UnityLab/
+- **GitHub Repository:** https://github.com/ngdinhanh/UnityLab
+- **Latest Release:** https://github.com/ngdinhanh/UnityLab/releases/latest (`UnityLab-1.2.0.unitypackage`)
+- **OpenUPM:** https://openupm.com/packages/com.unitylab.bridge/ (`com.unitylab.bridge`)
+- **Cross-Platform Status:** Windows 10/11 (x64) supported in v1.2.0; macOS & Linux contributions tracked in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
+- **Supported Unity Versions:** Unity 2021.3 LTS, Unity 2022.3 LTS, Unity 6 (6000.x).
+
+---
+
+## 1. Architecture & Security Guarantees
+
+1. **Stdio MCP Server:** `unitylab.exe mcp` (native Rust binary with zero Node.js runtime dependency) or `node tools/mcp.mjs` speaks standard **JSON-RPC 2.0 over stdio**.
+2. **Loopback Local Bridge:** The Unity Editor plugin (`Assets/UnityLab/Editor/`) hosts a local HTTP + binary IPC server bound strictly to `127.0.0.1` (never `0.0.0.0` or LAN). Every request requires a per-project random token stored in `Library/UnityLab/`, and browser `Origin` headers are rejected.
+3. **Editor-Only Isolation:** Scripts reside in Editor-only assemblies (`UnityLab.Editor`, `UnityLab.TestRunner`) and never ship in player builds. Installation adds `Assets/UnityLab` to `.git/info/exclude` so your game's `git status` stays clean.
+4. **Zero Telemetry & Offline Operation:** UnityLab collects no analytics and requires no account, license key, or internet access after installation. Official release self-updates verify SHA-256 and ECDSA P-256 signatures against an explicit GitHub host allowlist.
+5. **Pause & Safe Mode:** Users can pause all AI commands or disable live C# `eval` from **Tools → UnityLab** inside the Unity Editor at any time.
+
+---
+
+## 2. All 39 MCP Tools (`compact` 22 + 5 Optional Groups)
+
+By default (`UNITYLAB_MCP_PROFILE=compact`), UnityLab exposes **22 core tools** (21 core Unity tools + `unity_tools`) to keep agent context windows small and fast. Any of the **39 tools** can also be unlocked dynamically at runtime via `unity_tools`, or exposed upfront with `UNITYLAB_MCP_PROFILE=full`.
+
+### Default `compact` Profile (22 Tools)
+
+| Tool | Category | Purpose |
+| --- | --- | --- |
+| `unity_overview` | Project Map | Compact ~3 KB project map (Unity version, SRP, Input System, packages, scenes, assemblies, scripts, tests, live status) — works even when Unity is closed. |
+| `unity_status` | Lifecycle | Live Editor state: Unity/bridge version, compiling/updating/Play/paused flags, activeScene, compile errors, capabilities. |
+| `unity_probe` | Inspection | Multi-view read-only bundle in one call (`status`, `tree`, `get`, `ui`, `check`, `spy`, `logs`). |
+| `unity_compile` | Hot Reload | Compile changed C# (~0.1–0.3s live Hot Reload in Edit or Play Mode without losing Play state, or background full compile + Unity analyzers). |
+| `unity_scenario` | Playtesting | Run multi-step Play/edit/verify flows in one call (`play`, `time`, `wait`, `assert`, `snapshot`/`diff`, `eval`, `tap`/`drag`/`swipe`/`pinch`/`type`/`key`/`inputaction`, `hit`, `ui`, `shot`, `watch`, `trace`, `profile`, `tree`/`get`/`set`/`edit`, `write`/`replace`, `test`, `stop`). Keeps Play open on failure for `from: N` resume. |
+| `unity_shot` | Visual | Capture screenshots (`game`, `camera`, `sceneview`, `focus`, `prefab`), Set-of-Mark `#id` UI annotation (`annotate: true`), `debug: "colliders"|"bounds"`, filmstrip, contact sheets, and `ref`/`golden` image diffs. |
+| `unity_ui` | UI Inspection | Semantic UI snapshot + diff (`#id`, roles, rects `[x,y,w,h]`, covered/offscreen/clipped/hidden flags, RQL `fields` filter). |
+| `unity_hit` | Physics & UI | UI EventSystem / UI Toolkit raycast stack + occlusion diagnosis, 3D/2D `Raycast`/`SphereCast`/`OverlapSphere`/`OverlapCircle`, or `whyNoCollision: [pathA, pathB]`. |
+| `unity_input` | Input Sim | Simulate Play input across Legacy EventSystem, UI Toolkit, and Unity 6 New Input System (`tap`, `drag`, `swipe`, `pinch`, `scroll`, `type`, `key`, `axis`, `safearea`, `inputaction`, `gamepad`, `unfake`). |
+| `unity_eval` | Live Debug | Execute C# expression or snippet inside live Unity Editor/Play (~0.1–0.2s, full access including private members). |
+| `unity_tree` | Hierarchy | Hierarchy tree of scene, prefab, or folder with `find` filters (`"text"`, `"t:Type"`, `"tag:X"`, `"layer:X"`, `"missing"`, `"inactive"`). |
+| `unity_get` | Inspector | Read serialized properties, live runtime state (`live: true`), Prefab overrides (`overrides: true`), or asset importer settings (`import: true`). |
+| `unity_set` | Authoring | Set serialized properties via Unity API and save scene/prefab/asset with strict broken-ref rollback (never hand-edit YAML). |
+| `unity_edit` | Authoring | Atomic multi-op scene/prefab/asset authoring (`create`, `instantiate`, `delete`, `move`, `duplicate`, `add`, `remove`, `set`, `bulkSet`, `anchor`, `listen`, `unlisten`, `unpack`, `savePrefab`, `applyOverrides`, `revertOverrides`, `createAsset`, `setImport`, `editAnimator`, `editClip`, `sliceSprite`, `editSpriteAtlas`, `createPrefabVariant`, `editTilemap`). |
+| `unity_logs` | Diagnostics | Read Unity Console (`error`, `warning`, `log`, exceptions, compile errors) with incremental `since` cursor. |
+| `unity_test` | Testing | Run Unity Test Framework EditMode/PlayMode tests (auto-compiles changed `.cs` first) or bootstrap tests with `init: true`. |
+| `unity_refs` | References | Offline GUID reference index (no Unity needed): find `users` or `uses` of an asset, prefab, or script. |
+| `unity_code` | Roslyn Intel | Fast Roslyn C# semantic intelligence (~5–15 ms): `sym`, `xref` (C#+YAML Find All References), `map`, `impact` (pre-edit hot-patch oracle), and 36-rule + Burst/FastPlay `audit`. |
+| `unity_verify` | QA Suite | Automated verification suite: `sanity`, `leaks`, `preflight` (player script build check without `UNITY_EDITOR`), `fuzz` (seeded UI monkey fuzzer), `ui_sweep` (multi-resolution layout/safe-area), and `recorder` (180-frame Play Flight Recorder). |
+| `unity_down` | Lifecycle | Stop headless Unity Editor cleanly (never closes user GUI Editor). |
+| `unity_new` | Lifecycle | Create a new Unity project from a warm template with bridge, asmdef, and sample tests and start headless Unity. |
+| `unity_tools` | Meta | List, enable, or disable the 5 optional tool groups and view full parameter signatures. |
+
+### 5 Optional Tool Groups (17 Tools)
+
+| Group | Tools | Purpose |
+| --- | --- | --- |
+| `time_input` (1) | `unity_time` | Deterministic Play time control: pause/resume, step/advance exact frames, `scale`, `fixed` FPS, RNG `seed`, and `hold` mode. |
+| `trace_watch` (4) | `unity_watch`, `unity_trace`, `unity_spy`, `unity_check` | Per-frame expression sampling with conditional pause (`watch`), temporary non-invasive hot-reload method logpoints (`trace`), UnityEvent/C# event subscriber inspection (`spy`), and broken-ref/missing-script audit (`check`). |
+| `profiler_spatial` (2) | `unity_profile`, `unity_spatial` | Frame time/GC alloc/draw-call/PlayerLoop hotspot profiling (`profile`) and 3D/2D frustum, NavMesh, lighting, URP render pipeline, and VRAM audit (`spatial`). |
+| `editor_ops` (7) | `unity_up`, `unity_dialog`, `unity_settings`, `unity_editor`, `unity_reload`, `unity_cmd`, `unity_playcheck` | Start headless Unity (`up`), inspect/dismiss modal OS dialogs (`dialog`), read/edit ProjectSettings (`settings`), viewport/undo/save/reload actions (`editor`), hot-sync textures/shaders/prefabs/Spine (`reload`), direct bridge commands (`cmd`), and fast-Play vs fresh-Play parity check (`playcheck`). |
+| `multi_session` (3) | `unity_worker`, `unity_lab`, `unity_queue` | Parallel read-only headless worker Editors (`worker`), shared git-worktree lab Editors (`lab`), and FIFO single-Editor turn queue & lease inspection/release (`queue`, 30 s stale lease recovery). |
+
+### MCP Resources & Prompts
+
+- **Resources:** `unity://help/scenario`, `unity://help/edit`, `unity://help/hot-reload`, `unity://overview`, `unity://status`, `unity://logs/errors`
+- **Resource Templates:** `unity://scene/{scene}/tree`, `unity://object/{path}`, `unity://logs/{types}`
+- **Prompts:** `debug-pink-shader`, `fix-ui-occlusion`, `profile-gc-spike`, `diagnose-collision`, `verify-play-loop`, `audit-project-health`
+
+---
+
+## 3. MCP Client Configurations (Windows 10/11 x64)
+
+Binary path after importing `.unitypackage` or running `register`:
+```text
+%LOCALAPPDATA%\UnityLab\tools\unitylab.exe
+```
+*(Source builds can also use `node <path-to-UnityLab>/tools/mcp.mjs`.)*
+
+### Claude Code
+```bash
+claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp
+```
+
+### Claude Desktop (`%APPDATA%\Claude\claude_desktop_config.json`)
+```json
+{
+  "mcpServers": {
+    "unity": {
+      "command": "C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+### OpenAI Codex CLI (`~/.codex/config.toml`)
+```toml
+[mcp_servers.unity]
+command = "C:/Users/<YOU>/AppData/Local/UnityLab/tools/unitylab.exe"
+args = ["mcp"]
+```
+
+### Gemini CLI (`~/.gemini/settings.json`), Antigravity (`~/.gemini/antigravity/mcp_config.json`), Cursor (`.cursor/mcp.json`), Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "unity": {
+      "command": "C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+### VS Code Copilot / MCP (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "unity": {
+      "type": "stdio",
+      "command": "C:\\Users\\<YOU>\\AppData\\Local\\UnityLab\\tools\\unitylab.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+To expose all 39 tools upfront instead of the default 22-tool `compact` profile, add `"env": { "UNITYLAB_MCP_PROFILE": "full" }` to the server entry.
+
+---
+
+## 4. Hot Reload, Compile Guard & Reload Profiler
+
+- **Hot-patched in ~0.1–0.3s (Play state preserved):** Method/accessor/constructor body edits (including `base.X()`), adding methods/private/static fields/properties/consts/new top-level types, static initializer edits, signature changes when callers are updated, new Unity messages (`Update`/`Start`/etc.), and Release-mode inlined caller repatching.
+- **Play-mode asset hot reload:** Modified `Texture2D`, Shaders, Spine assets, and `TextAsset`/JSON update in memory during Play Mode without blocking on full Unity re-imports.
+- **Automatic full Unity compile fallback:** Adding/removing/retyping `[SerializeField]` / public Inspector fields, `.asmdef` / preprocessor define changes, new `virtual`/`override` methods, Burst-compiled jobs (unless opt-in `burstFallback: true`), and struct layout changes.
+- **Compile Guard:** Opt-in per-project setting in **Tools → UnityLab → Settings** that blocks stray third-party plugin `AssetDatabase.Refresh()` / `RequestScriptCompilation()` calls from wiping active hot patches.
+- **Reload Profiler:** `unitylab profile --kind reload` measures full Domain Reloads and identifies the slowest `[InitializeOnLoad]` and `AssetPostprocessor` hooks.
+
+---
+
+## 5. Multi-Session & Project Resolution
+
+- **Project Targeting Order:**
+  1. Explicit `project: "<path>"` (MCP) or `--game <path>` (CLI)
+  2. `UNITY_PROJECT` environment variable
+  3. Current working directory (walking upward for `Assets/` + `ProjectSettings/`)
+  4. Single running Unity Editor on the machine (auto-discovered)
+- **FIFO Turn Queue:** Multiple AI agents (e.g., Claude Code + Cursor) targeting the same Editor share turns safely in FIFO order. If an agent crashes or stops heartbeating for **30 s**, its turn lock is automatically released. Compile errors caused by another session are explicitly tagged so agents do not debug someone else's edit.
+- **Git Worktree Lab (`unitylab lab`):** Spin up isolated branches sharing a warm Unity Editor without duplicating multi-gigabyte `Library/` folders from scratch.
+
+---
+
+## 6. Frequently Asked Questions
+
+- **Is UnityLab free for commercial games?** Yes — 100% free forever under Apache-2.0, with zero license keys, paywalls, or telemetry.
+- **Does UnityLab ship inside player builds?** No. Scripts live in Editor-only assemblies and are excluded from builds; `Assets/UnityLab` is hidden via `.git/info/exclude`.
+- **What about macOS and Linux?** Currently v1.2.0 targets **Windows 10/11 (x64)**. Most of the Unity C# bridge and Node.js tooling is portable, and macOS/Linux porting of the native CLI and HotPatch runtime is open in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
+- **What CLI lifecycle commands exist?** `install`, `sync`, `uninstall`, `register` (register an existing install), `update` (self-update from signed GitHub Releases), and `gh-release`.
