@@ -1,143 +1,92 @@
 <div align="center">
 
-# UnityLab
+<img src="docs/assets/hero-banner.jpg" alt="UnityLab — Unity MCP Server & 0.1s Live Hot Reload" width="100%" />
+
+<br />
 
 **Free, Open-Source Unity MCP Server & Sub-Second Live Hot Reload for AI Coding Agents**
 
-Drive the Unity Editor directly from **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **Cursor**, **Windsurf**, and **VS Code** — edit C#, hot-reload in **~0.1–0.2s** without Domain Reload, run automated Play-mode playtests with screenshots, inspect & modify scenes safely, and verify games end-to-end without touching the mouse.
+Drive the Unity Editor directly from **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **Cursor**, **Windsurf**, and **VS Code** — edit C#, hot-reload in **~0.1–0.2s** without Domain Reload, run one-shot Play-mode playtests with screenshots, inspect & edit scenes safely, and verify games end-to-end without touching the mouse.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Free & Open Source](https://img.shields.io/badge/Price-100%25_Free_Forever-brightgreen.svg)](#why-unitylab)
-[![Unity](https://img.shields.io/badge/Unity-2021.3_%7C_Unity_6-black.svg?logo=unity)](#requirements)
-[![MCP Tools](https://img.shields.io/badge/MCP_Tools-39_Tools-purple.svg)](#mcp-tools--cli-overview)
+[![Free Forever](https://img.shields.io/badge/Price-100%25_Free_Forever-10b981.svg)](#why-unitylab)
+[![Unity](https://img.shields.io/badge/Unity-2021.3_%7C_Unity_6-111827.svg?logo=unity)](#requirements--platform-support)
+[![MCP Tools](https://img.shields.io/badge/MCP_Tools-39_Tools-6366f1.svg)](#mcp-tools--cli-overview)
 [![CI](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml/badge.svg)](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml)
-[![Releases](https://img.shields.io/github/v/release/ngdinhanh/UnityLab?label=Release)](https://github.com/ngdinhanh/UnityLab/releases)
+[![Releases](https://img.shields.io/github/v/release/ngdinhanh/UnityLab?label=Release&color=0ea5e9)](https://github.com/ngdinhanh/UnityLab/releases)
+[![Sponsor](https://img.shields.io/badge/Sponsor-♥_Support_UnityLab-ea4aaa.svg)](SPONSORS.md)
 
-[Quick Start](#quick-start) · [Connect Your AI](#connect-your-ai-assistant) · [Feature Demos](#feature-demos) · [Docs](docs/getting-started.md) · [Roadmap & Contributing](CONTRIBUTING.md)
+[Quick Start](#quick-start) · [Live Demos](#live-feature-demos) · [Connect Your AI](#connect-your-ai-assistant) · [Docs](docs/getting-started.md) · [Donate / Sponsor](SPONSORS.md)
 
 </div>
 
 ---
 
-## Why UnityLab?
+## Live Feature Demos
 
-Working on Unity with AI coding agents usually feels slow: every small C# tweak triggers an 8–20 second Domain Reload, testing a UI button takes 6–8 separate tool calls, and hand-editing `.unity` or `.prefab` YAML files breaks scenes.
+### 1. Edit C# → Live Hot Reload in ~0.15s (Play State Preserved)
 
-**UnityLab** turns Unity into a fast, scriptable loop built for modern AI workflows — **100% free, open-source (Apache-2.0), zero paywalls, and continuously updated**.
+No more waiting 8–20 seconds for Unity's Domain Reload or losing your live Play Mode session on every small C# tweak:
 
-| Workflow | Standard Unity + AI Loop | With UnityLab |
-| --- | --- | --- |
-| **Edit C# & test change** | 8–20s full compile + Domain Reload (loses Play state) | **~0.1–0.2s live Hot Reload** (keeps Play-mode state, works in Debug & Release) |
-| **Syntax / compile errors** | Wait for Unity recompile & parse logs | **~0.1s** instant `file(line,col)` diagnostics |
-| **Playtest + click UI + verify + screenshot** | 6–8 separate agent tool calls | **1 atomic `scenario` call** (deterministic frames, screenshots, assertions, logs) |
-| **Edit scenes, prefabs, & UI** | Fragile raw YAML edits | **Safe path-based commands** (`tree`, `get`, `set`, `edit`) with atomic undo on error |
-| **Inspect runtime state** | Add `Debug.Log`, recompile, remove `Debug.Log` | **Live `eval`, `watch`, and temporary `trace` logpoints** without modifying files |
-| **Multiple AI sessions on 1 project** | Conflicts, broken locks, extra git worktrees | **Built-in turn queue** with automatic 30s stale-lock recovery |
-| **Dependencies & Licensing** | Heavy runtimes or paid per-seat licenses | **Zero-dependency standalone package · Apache-2.0 free for personal & commercial games** |
+<p align="center">
+  <img src="docs/assets/demo-hotreload.gif" alt="UnityLab Live Hot Reload vs Standard Unity Domain Reload" width="100%" />
+</p>
+
+- Works in both **Debug** and **Release** Editor modes.
+- Syntax/compiler errors (`file(line,col): error CSxxxx`) come back in **~0.1s** without waiting for Unity.
+- Also hot-reloads modified **Textures, Shaders, and JSON/TextAssets** right inside Play Mode so you can iterate on UI & configs immediately.
 
 ---
 
-## Feature Demos
-
-> 💡 *Tip: Replace this callout with a 15-second screen recording (`docs/assets/demo.gif`) showing your AI editing C# and hot-reloading live in Play Mode.*
-
-### 1. Edit C# → Live Hot Reload in ~0.15s (Even During Play Mode)
-
-Your AI agent modifies gameplay code and immediately verifies it without waiting for a Domain Reload or restarting Play Mode:
-
-```bash
-# 1. Agent edits Assets/Scripts/PlayerController.cs (e.g., changes jump speed or combat logic)
-# 2. Apply & verify immediately:
-unitylab compile
-```
-
-```text
-✔ hot-patched 1 method in Assembly-CSharp (142 ms · Play state preserved)
-```
-
-- Works in both **Debug** and **Release** Editor modes.
-- Instant compiler errors (`Assets/Scripts/PlayerController.cs(42,17): error CS1002`) return in ~0.1s if the edit has a bug.
-- Automatically falls back to a clean Unity compile whenever a structural change requires it (such as changing serialized field layouts or adding new `.asmdef` files), and tells the agent why.
-- Also hot-reloads modified **textures, shaders, and JSON/TextAssets** right inside Play Mode so you can iterate on UI and configs immediately.
-
 ### 2. One-Shot Automated Playtesting (`scenario`)
 
-Instead of spending 6–8 LLM turns clicking Play, waiting, clicking a button, checking a value, taking a screenshot, and reading the Console, your AI runs a single deterministic `scenario`:
+Replace 6–8 slow LLM round-trips with a **single deterministic tool call** — compile, enter Play Mode, simulate UI clicks & inputs, assert gameplay state, capture screenshots, and check Console errors (even with Unity minimized or headless):
+
+<p align="center">
+  <img src="docs/assets/demo-scenario.gif" alt="UnityLab One-Shot Automated Playtesting Scenario Demo" width="100%" />
+</p>
+
+> 🎬 **Full Showcase Video:** Download or watch [`docs/assets/unitylab-demo.mp4`](docs/assets/unitylab-demo.mp4) *(9-second HD MP4 combining Live Hot Reload + One-Shot Scenario Playtesting)*.
+
+<details>
+<summary><b>Click to view the exact <code>scenario</code> command shown in the demo</b></summary>
 
 ```bash
 unitylab scenario --steps '[
   {"play": true},
-  {"time": {"fixed": 60, "seed": 1}},
-  {"wait": {"frames": 10}},
+  {"time": {"fixed": 60, "seed": 42}},
+  {"wait": {"frames": 5}},
   {"click": "Canvas/HUD/StartButton"},
   {"wait": {"until": "GameManager.Instance.IsPlaying", "timeout": 3}},
-  {"eval": "GameManager.Instance.Score", "expect": "0"},
+  {"eval": "Player.Instance.Health", "expect": "100"},
   {"shot": "play-start.png"},
   {"stop": true}
 ]'
 ```
 
-```text
-✔ compile: hot-patched 1 method (138 ms)
-✔ play: entered Play Mode (scene: Main)
-✔ click: Canvas/HUD/StartButton
-✔ wait: condition met at frame 14
-✔ eval: 0 == 0
-✔ shot: play-start.png (1280x720)
-✔ logs: 0 errors, 0 warnings
-```
+</details>
 
-- Works even when Unity is minimized, unfocused, or running headless in the background.
-- Deterministic fixed-timestep stepping keeps every test run reproducible.
+---
 
-### 3. Safe Scene, Prefab & UI Editing (Zero Corrupted YAML)
+## Why UnityLab?
 
-```bash
-# Instant project overview (scenes, key scripts, tests, Unity version — no Editor needed)
-unitylab overview
+<p align="center">
+  <img src="docs/assets/speed-comparison.png" alt="UnityLab Speed Comparison vs Standard Unity AI Loop" width="100%" />
+</p>
 
-# Inspect a scene hierarchy or live object
-unitylab tree --depth 3
-unitylab get "Canvas/HUD/ScoreText"
+<p align="center">
+  <img src="docs/assets/features-overview.png" alt="UnityLab 6 Core Capabilities for AI Game Development" width="100%" />
+</p>
 
-# Batch scene/UI edits atomically (rolls back cleanly if any operation fails)
-unitylab edit --ops '[
-  {"create": "Canvas/HUD/Banner", "components": ["RectTransform", "Image"]},
-  {"anchor": "Canvas/HUD/Banner", "preset": "top-stretch", "height": 64},
-  {"set": "Canvas/HUD/Banner", "component": "Image", "props": {"color": "#1E293B"}}
-]'
-
-# Audit UI layout overlaps, off-screen elements, or broken scene/prefab references
-unitylab spatial
-unitylab check
-```
-
-### 4. Live Debugging Without Adding `Debug.Log`
-
-```bash
-# Run any C# snippet directly inside the live Editor (~0.2s)
-unitylab eval "GameObject.FindObjectsByType<Enemy>(FindObjectsSortMode.None).Length"
-
-# Sample a live expression per frame and auto-pause when a condition triggers
-unitylab watch "Player.Instance.Health" --until "Player.Instance.Health <= 0" --pause
-
-# Attach a temporary method logpoint (logs args, return value, exceptions, duration — never edits source files)
-unitylab trace "CombatSystem.ApplyDamage" --seconds 10
-```
-
-### 5. Automated Testing, Project Scaffolding & Bottleneck Profiling
-
-```bash
-# Run EditMode or PlayMode tests (or auto-setup Unity Test Framework on legacy projects)
-unitylab test --init
-unitylab test --mode edit
-
-# Spin up a ready-to-code Unity project with bridge, asmdef, and passing sample tests in seconds
-unitylab new C:\Projects\MyNewGame
-
-# Identify slow [InitializeOnLoad] & AssetPostprocessor callbacks after a full reload
-unitylab profile --kind reload
-```
+| Workflow | Standard Unity + AI Loop | With UnityLab |
+| --- | --- | --- |
+| **Edit C# & verify in Play** | 8–20s full compile + Domain Reload (loses Play state) | **~0.1–0.2s live Hot Reload** (keeps Play state, Debug & Release) |
+| **Compile error feedback** | Wait for Unity recompile & parse Console logs | **~0.1s** exact `file(line,col)` errors |
+| **Playtest + click UI + screenshot** | 6–8 separate agent tool calls | **1 atomic `scenario` call** (deterministic 60 FPS + assertions) |
+| **Edit scenes, prefabs & UI** | Fragile hand-edited YAML files | **Safe path-based commands** (`tree`, `get`, `set`, `edit`) with atomic undo |
+| **Inspect runtime values** | Insert `Debug.Log`, recompile, delete `Debug.Log` | **Live `eval`, `watch`, and non-invasive `trace` logpoints** |
+| **Multiple AI sessions** | Conflicts, broken locks, manual coordination | **Built-in FIFO turn queue** with automatic 30s stale-lock recovery |
+| **Price & License** | Paid per-seat licenses or closed binaries | **100% Free Forever · Apache-2.0 Open Source · Actively Updated** |
 
 ---
 
@@ -146,18 +95,16 @@ unitylab profile --kind reload
 ### Option 1: One-Click `.unitypackage` (Recommended — Zero External Setup)
 
 1. Download the latest **`UnityLab-<version>.unitypackage`** from [**GitHub Releases**](https://github.com/ngdinhanh/UnityLab/releases/latest).
-2. Open your Unity project and double-click the `.unitypackage` (or go to **Assets → Import Package → Custom Package…**) and click **Import**.
-3. UnityLab automatically sets up its local CLI/MCP tools, adds itself to `.git/info/exclude` (so your game's `git status` stays completely clean), opens the **Tools → UnityLab** window, and offers 1-click connection to your installed AI clients.
-4. Stay up to date anytime with:
+2. Open your Unity project, double-click the `.unitypackage` (or go to **Assets → Import Package → Custom Package…**), and click **Import**.
+3. UnityLab automatically installs its local CLI & MCP tools, hides `Assets/UnityLab` via `.git/info/exclude` (keeping your game's `git status` clean), opens **Tools → UnityLab**, and offers 1-click AI client connection.
+4. Keep updated anytime with one command:
    ```bash
    unitylab update
    ```
 
-> **Note:** UnityLab is Editor-only and is **never included in your game builds**.
+> **Editor-only & safe:** UnityLab is **never included in your game builds**, listens strictly on `127.0.0.1` with a per-project token, and sends **zero telemetry**.
 
-### Option 2: Install from Source (For Contributors & Power Users)
-
-**Prerequisites:** Windows 10/11 x64 · Unity 2021.3+ or Unity 6 · Node.js 20+ · .NET 6+ SDK (or Unity 6's bundled .NET) · Rust toolchain (optional, for native CLI binary).
+### Option 2: Install from Source (Contributors & Power Users)
 
 ```bash
 git clone https://github.com/ngdinhanh/UnityLab.git
@@ -167,32 +114,23 @@ cd UnityLab
 dotnet build tools/hotpatch/HotPatch.csproj -c Release -o tools/hotpatch/bin
 cargo build --release --bin unitylab --manifest-path tools/native/Cargo.toml
 
-# Install the bridge into any Unity project (keeps the game's git repo untouched)
-node tools/unitylab.mjs install --game "C:\Path\To\YourUnityGame"
+# Install into any Unity project (keeps your game's git repo untouched)
+node tools/unitylab.mjs install --game "C:\Projects\MyUnityGame"
 ```
 
 ---
 
 ## Connect Your AI Assistant
 
-UnityLab speaks standard **Model Context Protocol (MCP)** over `stdio` and exposes **39 Unity tools** (starting with a clean **22-tool compact profile** so it doesn't bloat your LLM context window, with 17 specialized tools unlockable on demand via `unity_tools`).
-
-> If you installed via `.unitypackage`, replace `<UNITYLAB_BIN>` with `%LOCALAPPDATA%\UnityLab\tools\unitylab.exe` (or run via `node <path-to-UnityLab>/tools/mcp.mjs` if running from source).
+UnityLab uses the standard **Model Context Protocol (MCP)** over `stdio` with **39 Unity tools** (default **`compact`** profile exposes **22 core tools** + `unity_tools` so your context stays fast; set `UNITYLAB_MCP_PROFILE=full` to expose all **39 tools** upfront).
 
 ### Claude Code
-
 ```bash
-# Using the native binary (fastest, zero Node required):
 claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp
-
-# Or from source:
-claude mcp add --scope user unity -- node "/path/to/UnityLab/tools/mcp.mjs"
 ```
 
 ### OpenAI Codex CLI
-
 Add to `~/.codex/config.toml`:
-
 ```toml
 [mcp_servers.unity]
 command = "C:/Users/<YOU>/AppData/Local/UnityLab/tools/unitylab.exe"
@@ -200,9 +138,7 @@ args = ["mcp"]
 ```
 
 ### Gemini CLI / Antigravity / Cursor / Windsurf / VS Code
-
-Add to your client's MCP configuration (`mcp_config.json`, `.cursor/mcp.json`, or `settings.json`):
-
+Add to your MCP config (`mcp_config.json`, `.cursor/mcp.json`, or `settings.json`):
 ```json
 {
   "mcpServers": {
@@ -214,45 +150,30 @@ Add to your client's MCP configuration (`mcp_config.json`, `.cursor/mcp.json`, o
 }
 ```
 
-> **Optional:** Set `"env": { "UNITYLAB_MCP_PROFILE": "full" }` to expose all 39 tools upfront instead of the default 22-tool compact profile.
-> **Agent Skill included:** Point your AI agent to [`skill/unity-bridge/SKILL.md`](skill/unity-bridge/SKILL.md) for best-practice Unity workflows.
+> **Agent Skill included:** Point your AI agent to [`skill/unity-bridge/SKILL.md`](skill/unity-bridge/SKILL.md) for optimal Unity workflows.
 
 ---
 
 ## MCP Tools & CLI Overview
 
-Every capability is available both as an **MCP tool (`unity_<name>`)** and a **CLI command (`unitylab <name>`)**:
+Every capability works identically as an **MCP tool (`unity_<name>`)** and a **CLI command (`unitylab <name>`)**:
 
 | Category | Commands / MCP Tools | What It Does |
 | --- | --- | --- |
-| **Code & Hot Reload** | `compile`, `reload`, `hotstats`, `code` | Sub-second C# hot reload, Play-mode asset reload, code search/impact analysis |
-| **Automated Playtesting** | `scenario`, `play`, `stop`, `shot`, `input`, `time`, `playcheck` | Single-call deterministic playtests, screenshots, simulated clicks/drags/keys, frame stepping |
-| **Scene, Prefab & UI** | `overview`, `tree`, `get`, `set`, `edit`, `ui`, `hit`, `spatial`, `check`, `refs` | Safe hierarchy/property reads & atomic edits, UI snapshots, overlap audits, reference search |
+| **Code & Hot Reload** | `compile`, `reload`, `hotstats`, `code` | Sub-second C# hot reload, Play-mode texture/JSON/shader reload, code intelligence |
+| **Automated Playtesting** | `scenario`, `play`, `stop`, `shot`, `input`, `time`, `playcheck` | Single-call deterministic playtests, screenshots, simulated clicks/input, frame stepping |
+| **Scene, Prefab & UI** | `overview`, `tree`, `get`, `set`, `edit`, `ui`, `hit`, `spatial`, `check`, `refs` | Safe hierarchy/property reads & atomic edits, UI layout overlap audits, reverse references |
 | **Live Debugging** | `eval`, `watch`, `trace`, `logs`, `spy`, `profile`, `recorder` | Live C# execution, frame watches, temporary method logpoints, Console logs, Reload Profiler |
-| **Testing & Lifecycle** | `test`, `verify`, `new`, `up`, `down`, `status`, `probe`, `dialog`, `settings`, `editor` | EditMode/PlayMode test runner, fast project creation, headless Editor control, modal dialog handling |
+| **Testing & Lifecycle** | `test`, `verify`, `new`, `up`, `down`, `status`, `probe`, `dialog`, `settings`, `editor` | EditMode/PlayMode test runner, fast project scaffolding, headless Editor automation |
 | **Multi-Agent & Updates** | `queue`, `release`, `lab`, `worker`, `install`, `sync`, `register`, `update`, `gh-release` | Concurrent AI session turn queue, isolated worktree sessions, signed self-updates & releases |
-
-See the full user guide in [**docs/commands.md**](docs/commands.md) and [**docs/scenarios.md**](docs/scenarios.md).
-
----
-
-## Built-In Safety & Editor Window
-
-Open **Tools → UnityLab** inside Unity to:
-- View a live **Activity Log** of every action your AI performs.
-- **Pause AI commands** anytime with one click (or disable live code execution with `no-eval` mode).
-- Toggle **Hot Reload on Save** and **Compile Guard** (prevents third-party Editor plugins from triggering accidental full recompiles while hot-reloading).
-- Check and apply **signed updates** directly from GitHub Releases.
-
-UnityLab listens **only on `127.0.0.1`** with a per-project random auth token, never opens external ports, sends **zero telemetry**, and never enters your game builds. See [SECURITY.md](SECURITY.md).
 
 ---
 
 ## Requirements & Platform Support
 
 - **Unity:** Unity 2021.3 LTS, 2022.3 LTS, and **Unity 6 (6000.x)**
-- **OS:** **Windows 10 / 11 (x64)** currently supported
-- **macOS & Linux Support:** **Help Wanted!** Most of UnityLab's C# Editor bridge and Node tooling is cross-platform; we welcome contributors to help bring native macOS and Linux support to the CLI and HotPatch runtime. See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **OS:** **Windows 10 / 11 (x64)** supported today
+- **macOS & Linux:** **Help Wanted!** Most of the C# Editor bridge and Node tooling is cross-platform — we welcome community PRs to port the native platform layer. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -264,17 +185,25 @@ UnityLab listens **only on `127.0.0.1`** with a per-project random auth token, n
 - [Live Hot Reload, Compile Guard & Reload Profiler](docs/hot-reload.md)
 - [Multi-Agent Workflows & Turn Queues](docs/multi-session.md)
 - [Frequently Asked Questions](docs/faq.md)
-- [Changelog](CHANGELOG.md)
+- [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 
 ---
 
-## Contributing & Community
+## 💖 Support & Sponsor UnityLab
 
-UnityLab is **free forever under the Apache-2.0 License** and actively maintained. Contributions of all sizes are welcome — bug reports, Unity version compatibility fixes, macOS/Linux porting, new MCP tools, and docs!
+UnityLab is **100% free and open-source forever (Apache-2.0)** — no paywalls, no license keys, no locked features.
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) to build and run the offline test suite in ~2 minutes.
-- Found a bug or have a feature request? [Open an Issue](https://github.com/ngdinhanh/UnityLab/issues).
-- If UnityLab speeds up your Unity + AI workflow, consider giving the repo a **Star** ⭐ so more developers can discover it!
+If UnityLab saves you or your studio hours every week, consider buying us a coffee or becoming a sponsor to fund faster updates, Unity 6+ testing, and macOS/Linux support:
+
+<div align="center">
+
+[![Sponsor on GitHub](https://img.shields.io/badge/♥_Sponsor_on_GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ngdinhanh)
+[![View Donate Tiers](https://img.shields.io/badge/View_Sponsor_Tiers_&_Options-0EA5E9?style=for-the-badge&logo=heart&logoColor=white)](SPONSORS.md)
+
+</div>
+
+- **Can't donate right now?** Giving the repo a **Star ⭐**, sharing UnityLab on `r/Unity3D` / X, or opening a PR helps tremendously!
+- See [**SPONSORS.md**](SPONSORS.md) for all sponsorship tiers, studio logo placement, and donation options.
 
 ---
 
