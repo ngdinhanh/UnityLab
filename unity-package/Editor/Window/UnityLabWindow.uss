@@ -1,0 +1,482 @@
+/* ==========================================================================
+   UnityLab — Kết hợp Option #21 (Aura + Floating Glass Pill Dock) & #22 (AirPods Sheet).
+   Cửa sổ EditorWindow chuẩn của Unity (ghim/dock tự do trong layout, không khung lồng khung);
+   UnityLabWindow.cs gắn .lab-dark / .lab-light theo skin Editor.
+   ========================================================================== */
+
+.lab-root { flex-grow: 1; }
+.lab-dark  { background-color: rgb(28, 28, 30); color: rgb(245, 245, 247); }
+.lab-light { background-color: rgb(245, 245, 247); color: rgb(28, 28, 30); }
+.lab-subpage.lab-dark  { background-color: rgb(16, 16, 18); }
+.lab-subpage.lab-light { background-color: rgb(242, 242, 247); }
+
+.lab-view {
+    flex-grow: 1;
+    padding: 12px 18px 6px 18px;
+    min-width: 240px;
+    justify-content: space-between;
+    align-items: center;
+}
+.lab-view--sub {
+    padding: 12px 16px 10px 16px;
+    min-width: 240px;
+}
+
+/* ---------- chữ ---------- */
+.lab-text  { font-size: 12px; white-space: normal; }
+.lab-small { font-size: 11px; white-space: normal; }
+.lab-h2 { font-size: 15px; -unity-font-style: bold; }
+.lab-h3 { font-size: 13px; -unity-font-style: bold; white-space: normal; }
+.lab-sec-label { font-size: 11px; -unity-font-style: bold; margin: 14px 4px 6px 10px; }
+.lab-dark .lab-h2, .lab-dark .lab-h3   { color: rgb(245, 245, 247); }
+.lab-light .lab-h2, .lab-light .lab-h3 { color: rgb(20, 20, 22); }
+.lab-dark .lab-muted, .lab-dark .lab-sec-label   { color: rgb(152, 152, 159); }
+.lab-light .lab-muted, .lab-light .lab-sec-label { color: rgb(110, 110, 115); }
+.lab-dark .lab-good  { color: rgb(48, 209, 88); }
+.lab-light .lab-good { color: rgb(30, 150, 56); }
+.lab-dark .lab-warnt  { color: rgb(255, 159, 10); }
+.lab-light .lab-warnt { color: rgb(185, 105, 0); }
+.lab-dark .lab-badt  { color: rgb(255, 69, 58); }
+.lab-light .lab-badt { color: rgb(215, 45, 35); }
+
+.lab-link { font-size: 12px; white-space: normal; }
+.lab-dark .lab-link  { color: rgb(10, 132, 255); }
+.lab-light .lab-link { color: rgb(0, 122, 255); }
+.lab-dark .lab-link:hover  { color: rgb(100, 175, 255); }
+.lab-light .lab-link:hover { color: rgb(0, 85, 200); }
+
+/* ---------- bố cục chung ---------- */
+.lab-row { flex-direction: row; align-items: center; }
+.lab-row--top { flex-direction: row; align-items: flex-start; }
+.lab-between { justify-content: space-between; }
+.lab-grow { flex-grow: 1; flex-shrink: 1; }
+.lab-wrap { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
+
+/* ---------- màn chính: Option 22 tràn gọn không khung lồng khung ---------- */
+.lab-sheet__top {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+.lab-sheet__brand { font-size: 13px; -unity-font-style: bold; }
+.lab-dark .lab-sheet__brand  { color: rgb(152, 152, 159); }
+.lab-light .lab-sheet__brand { color: rgb(110, 110, 115); }
+
+.lab-ver-badge {
+    height: 18px;
+    margin: 0 0 0 6px;
+    padding: 0 6px;
+    border-radius: 9px;
+    border-width: 0;
+    font-size: 10px;
+    -unity-font-style: bold;
+    transition-property: background-color, color;
+    transition-duration: 130ms;
+}
+.lab-dark .lab-ver-badge  { background-color: rgba(120, 120, 128, 0.20); color: rgb(164, 164, 172); border-width: 0; }
+.lab-light .lab-ver-badge { background-color: rgba(120, 120, 128, 0.13); color: rgb(100, 100, 106); border-width: 0; }
+.lab-dark .lab-ver-badge:hover  { background-color: rgba(120, 120, 128, 0.34); color: rgb(245, 245, 247); }
+.lab-light .lab-ver-badge:hover { background-color: rgba(120, 120, 128, 0.22); color: rgb(20, 20, 22); }
+
+.lab-help-dot {
+    width: 15px;
+    height: 15px;
+    margin-left: 5px;
+    border-radius: 8px;
+    border-width: 1px;
+    font-size: 10px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+    transition-property: background-color, color, border-color;
+    transition-duration: 120ms;
+}
+.lab-dark .lab-help-dot  { background-color: rgba(120, 120, 128, 0.16); border-color: rgba(255, 255, 255, 0.16); color: rgb(162, 162, 170); }
+.lab-light .lab-help-dot { background-color: rgba(120, 120, 128, 0.10); border-color: rgba(0, 0, 0, 0.14); color: rgb(100, 100, 106); }
+.lab-dark .lab-help-dot:hover  { background-color: rgba(10, 132, 255, 0.22); border-color: rgba(10, 132, 255, 0.65); color: rgb(130, 195, 255); }
+.lab-light .lab-help-dot:hover { background-color: rgba(0, 122, 255, 0.14); border-color: rgba(0, 122, 255, 0.55); color: rgb(0, 102, 220); }
+
+.lab-center {
+    width: 100%;
+    max-width: 340px;
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.lab-lang-pill {
+    height: 24px;
+    padding: 0 9px;
+    margin: 0;
+    border-radius: 12px;
+    border-width: 0;
+    font-size: 11px;
+    -unity-font-style: bold;
+    transition-property: background-color;
+    transition-duration: 140ms;
+}
+.lab-dark .lab-lang-pill  { background-color: rgba(120, 120, 128, 0.22); color: rgb(180, 180, 188); border-width: 0; }
+.lab-light .lab-lang-pill { background-color: rgba(120, 120, 128, 0.14); color: rgb(90, 90, 96); border-width: 0; }
+.lab-dark .lab-lang-pill:hover  { background-color: rgba(120, 120, 128, 0.36); color: rgb(255, 255, 255); }
+.lab-light .lab-lang-pill:hover { background-color: rgba(120, 120, 128, 0.22); color: rgb(0, 0, 0); }
+
+/* ---------- Option 21: Thanh viên thuốc nổi ghim đáy (Floating Glass Pill Dock) ---------- */
+.lab-dock-wrap {
+    padding: 6px 16px 12px 16px;
+    align-items: center;
+    flex-shrink: 0;
+}
+.lab-dock {
+    width: 100%;
+    max-width: 310px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 20px;
+    border-width: 1px;
+    padding: 3px;
+}
+.lab-dark .lab-dock  { background-color: rgb(38, 38, 42); border-color: rgba(255, 255, 255, 0.11); }
+.lab-light .lab-dock { background-color: rgba(120, 120, 128, 0.14); border-color: rgba(0, 0, 0, 0.07); }
+
+.lab-dock__item {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 28px;
+    margin: 0;
+    padding: 0 4px;
+    border-radius: 16px;
+    border-width: 0;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color;
+    transition-duration: 140ms;
+}
+.lab-dark .lab-dock__item  { background-color: rgba(0, 0, 0, 0); color: rgb(156, 156, 164); border-width: 0; }
+.lab-light .lab-dock__item { background-color: rgba(0, 0, 0, 0); color: rgb(100, 100, 106); border-width: 0; }
+.lab-dark .lab-dock__item:hover  { color: rgb(235, 235, 240); background-color: rgba(255, 255, 255, 0.05); }
+.lab-light .lab-dock__item:hover { color: rgb(20, 20, 22); background-color: rgba(0, 0, 0, 0.04); }
+.lab-dark .lab-dock__item:active  { background-color: rgba(255, 255, 255, 0.08); }
+.lab-light .lab-dock__item:active { background-color: rgba(0, 0, 0, 0.07); }
+.lab-dark .lab-dock__item--on,
+.lab-dark .lab-dock__item--on:hover,
+.lab-dark .lab-dock__item--on:active  { background-color: rgb(62, 62, 68); color: rgb(255, 255, 255); -unity-font-style: bold; }
+.lab-light .lab-dock__item--on,
+.lab-light .lab-dock__item--on:hover,
+.lab-light .lab-dock__item--on:active { background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); -unity-font-style: bold; }
+
+.lab-sub-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    min-height: 26px;
+}
+
+/* ---------- Aura Orb ---------- */
+.lab-aura {
+    width: 78px;
+    height: 78px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+.lab-aura__ring {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-radius: 27px;
+    border-width: 2px;
+    left: 12px;
+    top: 12px;
+}
+.lab-aura__orb {
+    width: 54px;
+    height: 54px;
+    border-radius: 27px;
+    border-width: 1.5px;
+    align-items: center;
+    justify-content: center;
+}
+.lab-aura__icon { width: 22px; height: 22px; }
+
+.lab-dark .lab-orb--ok    { background-color: rgba(48, 209, 88, 0.16);  border-color: rgb(48, 209, 88); }
+.lab-light .lab-orb--ok   { background-color: rgba(40, 205, 65, 0.14);  border-color: rgb(40, 205, 65); }
+.lab-dark .lab-orb--live  { background-color: rgba(10, 132, 255, 0.18); border-color: rgb(10, 132, 255); }
+.lab-light .lab-orb--live { background-color: rgba(0, 122, 255, 0.13);  border-color: rgb(0, 122, 255); }
+.lab-dark .lab-orb--warn  { background-color: rgba(255, 159, 10, 0.18); border-color: rgb(255, 159, 10); }
+.lab-light .lab-orb--warn { background-color: rgba(255, 149, 0, 0.14);  border-color: rgb(255, 149, 0); }
+.lab-dark .lab-orb--error { background-color: rgba(255, 69, 58, 0.18);  border-color: rgb(255, 69, 58); }
+.lab-light .lab-orb--error{ background-color: rgba(255, 59, 48, 0.13);  border-color: rgb(255, 59, 48); }
+.lab-dark .lab-orb--off   { background-color: rgba(142, 142, 147, 0.18); border-color: rgb(142, 142, 147); }
+.lab-light .lab-orb--off  { background-color: rgba(142, 142, 147, 0.14); border-color: rgb(142, 142, 147); }
+
+.lab-dark .lab-ring--ok    { border-color: rgb(48, 209, 88); }
+.lab-light .lab-ring--ok   { border-color: rgb(40, 205, 65); }
+.lab-dark .lab-ring--live  { border-color: rgb(10, 132, 255); }
+.lab-light .lab-ring--live { border-color: rgb(0, 122, 255); }
+.lab-dark .lab-ring--warn  { border-color: rgb(255, 159, 10); }
+.lab-light .lab-ring--warn { border-color: rgb(255, 149, 0); }
+.lab-dark .lab-ring--error { border-color: rgb(255, 69, 58); }
+.lab-light .lab-ring--error{ border-color: rgb(255, 59, 48); }
+.lab-ring--off             { border-color: rgb(142, 142, 147); }
+
+.lab-sheet__title {
+    font-size: 16px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+.lab-dark .lab-sheet__title  { color: rgb(255, 255, 255); }
+.lab-light .lab-sheet__title { color: rgb(0, 0, 0); }
+
+.lab-sheet__sub {
+    font-size: 12px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    margin-top: 3px;
+}
+
+.lab-sheet__extra {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* ---------- nút viên thuốc full-width kiểu Apple ---------- */
+.lab-pillbtn {
+    width: 100%;
+    max-width: 280px;
+    height: 36px;
+    border-radius: 18px;
+    border-width: 0;
+    margin: 14px 0 0 0;
+    padding: 0 16px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    transition-property: background-color, opacity;
+    transition-duration: 140ms;
+}
+.lab-dark .lab-pillbtn--fill  { background-color: rgba(120, 120, 128, 0.24); color: rgb(255, 255, 255); border-width: 0; }
+.lab-light .lab-pillbtn--fill { background-color: rgba(120, 120, 128, 0.16); color: rgb(0, 0, 0); border-width: 0; }
+.lab-dark .lab-pillbtn--fill:hover  { background-color: rgba(120, 120, 128, 0.36); }
+.lab-light .lab-pillbtn--fill:hover { background-color: rgba(120, 120, 128, 0.24); }
+
+.lab-dark .lab-pillbtn--blue  { background-color: rgb(10, 132, 255); color: rgb(255, 255, 255); border-width: 0; }
+.lab-light .lab-pillbtn--blue { background-color: rgb(0, 122, 255);  color: rgb(255, 255, 255); border-width: 0; }
+.lab-dark .lab-pillbtn--blue:hover  { background-color: rgb(45, 152, 255); }
+.lab-light .lab-pillbtn--blue:hover { background-color: rgb(0, 108, 228); }
+
+.lab-dark .lab-pillbtn--red  { background-color: rgb(255, 69, 58); color: rgb(255, 255, 255); border-width: 0; }
+.lab-light .lab-pillbtn--red { background-color: rgb(255, 59, 48); color: rgb(255, 255, 255); border-width: 0; }
+.lab-dark .lab-pillbtn--red:hover  { background-color: rgb(255, 92, 82); }
+.lab-light .lab-pillbtn--red:hover { background-color: rgb(230, 48, 38); }
+
+.lab-pillbtn:disabled { opacity: 0.45; }
+
+/* ---------- chân gọn (banner cập nhật & liên kết phụ) ---------- */
+.lab-bottom {
+    width: 100%;
+    max-width: 340px;
+    align-items: center;
+}
+.lab-quiet-link {
+    margin: 0;
+    padding: 4px 10px;
+    border-width: 0;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 11px;
+    white-space: normal;
+    transition-property: background-color;
+    transition-duration: 120ms;
+}
+.lab-dark .lab-quiet-link  { color: rgb(142, 142, 147); background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.lab-light .lab-quiet-link { color: rgb(110, 110, 115); background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.lab-dark .lab-quiet-link:hover  { background-color: rgba(255, 255, 255, 0.06); color: rgb(220, 220, 225); }
+.lab-light .lab-quiet-link:hover { background-color: rgba(0, 0, 0, 0.05); color: rgb(28, 28, 30); }
+.lab-dark .lab-quiet-link:active, .lab-light .lab-quiet-link:active { background-color: rgba(120, 120, 128, 0.16); }
+
+.lab-banner {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    border-width: 1px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+.lab-dark .lab-banner  { background-color: rgb(38, 38, 42); border-color: rgba(255, 255, 255, 0.10); }
+.lab-light .lab-banner { background-color: rgb(255, 255, 255); border-color: rgba(0, 0, 0, 0.08); }
+
+/* ---------- trang phụ: Apple iOS Inset Grouped ---------- */
+.lab-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    min-height: 28px;
+}
+.lab-nav__back {
+    margin: 0;
+    padding: 2px 6px 2px 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 13px;
+    -unity-font-style: bold;
+}
+.lab-dark .lab-nav__back  { color: rgb(10, 132, 255); background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.lab-light .lab-nav__back { color: rgb(0, 122, 255); background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.lab-dark .lab-nav__back:hover  { color: rgb(80, 170, 255); background-color: rgba(0, 0, 0, 0); }
+.lab-light .lab-nav__back:hover { color: rgb(0, 85, 200); background-color: rgba(0, 0, 0, 0); }
+.lab-dark .lab-nav__back:active, .lab-light .lab-nav__back:active { opacity: 0.7; background-color: rgba(0, 0, 0, 0); }
+
+.lab-group {
+    border-radius: 14px;
+    border-width: 1px;
+    overflow: hidden;
+}
+.lab-dark .lab-group  { background-color: rgb(28, 28, 30); border-color: rgba(255, 255, 255, 0.08); }
+.lab-light .lab-group { background-color: rgb(255, 255, 255); border-color: rgba(0, 0, 0, 0.07); }
+
+.lab-cell {
+    padding: 10px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+.lab-cell--btn {
+    margin: 0;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    -unity-text-align: middle-left;
+}
+.lab-dark .lab-cell--btn, .lab-light .lab-cell--btn { background-color: rgba(0, 0, 0, 0); border-width: 0; border-radius: 0; }
+.lab-dark .lab-cell--btn:hover  { background-color: rgba(255, 255, 255, 0.05); }
+.lab-light .lab-cell--btn:hover { background-color: rgba(0, 0, 0, 0.04); }
+.lab-dark .lab-cell--btn:active, .lab-light .lab-cell--btn:active { background-color: rgba(120, 120, 128, 0.14); }
+
+.lab-cell--stack { padding: 10px 14px; }
+
+.lab-sep { height: 1px; margin-left: 14px; }
+.lab-dark .lab-sep  { background-color: rgba(255, 255, 255, 0.09); }
+.lab-light .lab-sep { background-color: rgba(60, 60, 67, 0.13); }
+
+/* ---------- công tắc trượt kiểu iOS ---------- */
+.lab-switch {
+    width: 40px;
+    height: 24px;
+    border-radius: 12px;
+    padding: 2px;
+    flex-shrink: 0;
+    transition-property: background-color;
+    transition-duration: 160ms;
+}
+.lab-dark .lab-switch--off  { background-color: rgba(120, 120, 128, 0.36); }
+.lab-light .lab-switch--off { background-color: rgba(120, 120, 128, 0.22); }
+.lab-dark .lab-switch--on   { background-color: rgb(48, 209, 88); }
+.lab-light .lab-switch--on  { background-color: rgb(40, 205, 65); }
+
+.lab-switch__knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+    margin-left: 0;
+    transition-property: margin-left;
+    transition-duration: 160ms;
+}
+.lab-switch--on .lab-switch__knob { margin-left: 16px; }
+
+/* ---------- nút nhỏ & phụ ---------- */
+.lab-btn {
+    height: 28px;
+    padding: 0 12px;
+    margin: 0 6px 0 0;
+    border-radius: 14px;
+    border-width: 0;
+    font-size: 12px;
+    -unity-font-style: bold;
+    flex-shrink: 0;
+    transition-property: background-color;
+    transition-duration: 130ms;
+}
+.lab-dark .lab-btn  { background-color: rgba(120, 120, 128, 0.26); color: rgb(245, 245, 247); border-width: 0; }
+.lab-light .lab-btn { background-color: rgba(120, 120, 128, 0.14); color: rgb(20, 20, 22); border-width: 0; }
+.lab-dark .lab-btn:hover  { background-color: rgba(120, 120, 128, 0.40); }
+.lab-light .lab-btn:hover { background-color: rgba(120, 120, 128, 0.24); }
+.lab-dark .lab-btn--primary  { background-color: rgb(10, 132, 255); color: rgb(255, 255, 255); border-width: 0; }
+.lab-light .lab-btn--primary { background-color: rgb(0, 122, 255);  color: rgb(255, 255, 255); border-width: 0; }
+.lab-dark .lab-btn--primary:hover  { background-color: rgb(45, 152, 255); }
+.lab-light .lab-btn--primary:hover { background-color: rgb(0, 108, 228); }
+.lab-btn--small { height: 24px; padding: 0 10px; font-size: 11px; border-radius: 12px; }
+.lab-btn:disabled { opacity: 0.45; }
+
+.lab-textbtn { margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0); font-size: 12px; }
+.lab-dark .lab-textbtn  { color: rgb(10, 132, 255); background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.lab-light .lab-textbtn { color: rgb(0, 122, 255); background-color: rgba(0, 0, 0, 0); border-width: 0; }
+.lab-dark .lab-textbtn:hover  { color: rgb(90, 175, 255); background-color: rgba(0, 0, 0, 0); }
+.lab-light .lab-textbtn:hover { color: rgb(0, 85, 200); background-color: rgba(0, 0, 0, 0); }
+
+/* ---------- công tắc phân đoạn kiểu Apple Pill ---------- */
+.lab-seg { flex-direction: row; flex-wrap: wrap; border-radius: 10px; padding: 2px; flex-shrink: 0; }
+.lab-dark .lab-seg  { background-color: rgba(120, 120, 128, 0.22); }
+.lab-light .lab-seg { background-color: rgba(120, 120, 128, 0.14); }
+.lab-seg__item {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    -unity-text-align: middle-center;
+    transition-property: background-color, color;
+    transition-duration: 140ms;
+}
+.lab-dark .lab-seg__item  { color: rgb(176, 176, 182); }
+.lab-light .lab-seg__item { color: rgb(90, 90, 95); }
+.lab-dark .lab-seg__item--on  { background-color: rgb(58, 58, 62); color: rgb(255, 255, 255); -unity-font-style: bold; }
+.lab-light .lab-seg__item--on { background-color: rgb(255, 255, 255); color: rgb(0, 0, 0); -unity-font-style: bold; }
+.lab-seg--small .lab-seg__item { font-size: 11px; padding: 3px 8px; }
+
+/* ---------- chấm, badge, code ---------- */
+.lab-dot { width: 8px; height: 8px; border-radius: 4px; flex-shrink: 0; }
+.lab-dot--ok    { background-color: rgb(48, 209, 88); }
+.lab-dot--live  { background-color: rgb(10, 132, 255); }
+.lab-dot--warn  { background-color: rgb(255, 159, 10); }
+.lab-dot--error { background-color: rgb(255, 69, 58); }
+.lab-dot--off   { background-color: rgb(142, 142, 147); }
+
+.lab-pill { font-size: 10px; -unity-font-style: bold; border-radius: 8px; padding: 2px 7px; flex-shrink: 0; -unity-text-align: middle-center; }
+.lab-dark .lab-pill--live  { background-color: rgba(48, 209, 88, 0.20); color: rgb(48, 209, 88); }
+.lab-light .lab-pill--live { background-color: rgba(40, 205, 65, 0.16); color: rgb(24, 138, 48); }
+.lab-dark .lab-pill--off   { background-color: rgba(142, 142, 147, 0.20); color: rgb(176, 176, 182); }
+.lab-light .lab-pill--off  { background-color: rgba(142, 142, 147, 0.16); color: rgb(85, 85, 90); }
+
+.lab-code { font-size: 11px; margin-top: 6px; padding: 8px 10px; border-radius: 10px; white-space: normal; }
+.lab-dark .lab-code  { background-color: rgb(20, 20, 22); color: rgb(210, 210, 215); }
+.lab-light .lab-code { background-color: rgb(242, 242, 247); color: rgb(40, 40, 45); }
+
+.lab-copy { flex-direction: row; align-items: center; margin-top: 8px; }
+.lab-copy > TextField { flex-grow: 1; flex-shrink: 1; margin: 0 6px 0 0; }
+.lab-copy .unity-base-text-field__input { font-size: 11px; padding: 6px 8px; border-radius: 10px; white-space: normal; border-width: 0; }
+.lab-dark .lab-copy .unity-base-text-field__input  { background-color: rgb(44, 44, 46); color: rgb(240, 240, 245); }
+.lab-light .lab-copy .unity-base-text-field__input { background-color: rgb(242, 242, 247); color: rgb(20, 20, 22); }
+
+.lab-actions { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+.lab-kv { flex-direction: row; align-items: flex-start; margin-top: 5px; }
+.lab-kv__key { width: 96px; flex-shrink: 0; font-size: 11px; }
+.lab-kv__val { flex-grow: 1; flex-shrink: 1; font-size: 11px; white-space: normal; }
+
+.lab-entry { flex-direction: row; align-items: flex-start; padding: 9px 14px; }
+.lab-entry > .lab-dot { margin-top: 4px; margin-right: 10px; }
+.lab-entry__title { font-size: 12px; -unity-font-style: bold; white-space: normal; }
+.lab-entry__detail { font-size: 11px; margin-top: 2px; white-space: normal; }
+.lab-entry__meta { font-size: 11px; margin-left: 8px; flex-shrink: 0; -unity-text-align: upper-right; }
+
+.lab-tool { padding: 8px 14px; }
+.lab-tool__name { font-size: 12px; -unity-font-style: bold; }
+.lab-dark .lab-tool__name  { color: rgb(10, 132, 255); }
+.lab-light .lab-tool__name { color: rgb(0, 122, 255); }

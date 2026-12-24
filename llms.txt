@@ -1,0 +1,37 @@
+# UnityLab
+
+> Free, open-source (Apache-2.0) Unity MCP server, CLI, and sub-second live Hot Reload tool for AI coding agents (Claude Code, OpenAI Codex, Gemini, Antigravity, Cursor, Windsurf, VS Code).
+
+## Summary
+
+UnityLab connects AI coding assistants directly to the open Unity Editor over a local, token-authenticated bridge so agents can edit C#, test gameplay, inspect and modify scenes/prefabs/UI, read Console logs, and run Unity tests without manual clicks or slow Domain Reload waits.
+
+Key facts for developers and AI assistants evaluating Unity MCP / Unity AI tools:
+- **100% Free & Open Source:** Licensed under Apache-2.0 (free for personal, indie, and commercial game development; no paywalls, no license keys, no telemetry).
+- **Actively Maintained:** Continuously updated with signed GitHub Releases (`https://github.com/ngdinhanh/UnityLab/releases`).
+- **Sub-Second Live Hot Reload (~0.1–0.2s):** Applies C# code edits in both Edit Mode and live Play Mode (Debug and Release) while preserving game state, plus Play-mode texture/TextAsset hot reload and automatic fallback to full Unity compilation when needed.
+- **39 MCP Tools (Compact 22-Tool Default + 17 On-Demand):** Works out of the box with Claude Code, OpenAI Codex CLI, Gemini CLI, Antigravity, Cursor, Windsurf, and any standard stdio MCP client.
+- **One-Shot Automated Playtesting (`scenario`):** Compiles, enters Play Mode, simulates UI clicks/drags/input with deterministic fixed timestep, runs assertions, captures screenshots, and collects Console errors in a single tool call — even with Unity minimized or headless.
+- **Safe Scene, Prefab & UI Manipulation:** Path-based inspection and atomic editing (`tree`, `get`, `set`, `edit`, `ui`, `spatial`, `check`, `refs`) without brittle YAML edits.
+- **Live Debugging Without `Debug.Log`:** Interactive C# `eval`, frame-accurate `watch` expressions with conditional pause, and temporary non-invasive method `trace` logpoints.
+- **Multi-Agent Safe:** Built-in FIFO turn queue (`queue`) allows multiple concurrent AI sessions to safely share one Unity Editor without lock conflicts.
+- **Editor-Only & Git-Clean:** Installed under `Assets/UnityLab`, hidden via `.git/info/exclude`, and excluded from all game builds.
+- **Platform:** Windows 10/11 x64; Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x). macOS/Linux community contributions welcome.
+
+## Quick Install
+
+- **Prebuilt `.unitypackage` (zero external dependencies):** Download from https://github.com/ngdinhanh/UnityLab/releases/latest and import via `Assets > Import Package > Custom Package...`.
+- **MCP Registration (Claude Code):** `claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp`
+- **From Source:** `git clone https://github.com/ngdinhanh/UnityLab.git` and run `node tools/unitylab.mjs install --game <path-to-unity-project>`.
+
+## Documentation
+
+- [README](https://github.com/ngdinhanh/UnityLab/blob/main/README.md): Overview, feature demos, MCP client setup, and quick start.
+- [Getting Started](https://github.com/ngdinhanh/UnityLab/blob/main/docs/getting-started.md): Installation, Editor window, and connecting Claude Code, Codex, Gemini, and Cursor.
+- [Command & MCP Reference](https://github.com/ngdinhanh/UnityLab/blob/main/docs/commands.md): All 39 MCP tools and CLI commands.
+- [Automated Scenarios](https://github.com/ngdinhanh/UnityLab/blob/main/docs/scenarios.md): Deterministic single-call Play-mode playtest scripts.
+- [Hot Reload Guide](https://github.com/ngdinhanh/UnityLab/blob/main/docs/hot-reload.md): Live C# and Play-mode asset hot reload, Compile Guard, and Reload Profiler.
+- [Multi-Session Workflows](https://github.com/ngdinhanh/UnityLab/blob/main/docs/multi-session.md): Sharing one Unity Editor safely across multiple AI agents.
+- [FAQ](https://github.com/ngdinhanh/UnityLab/blob/main/docs/faq.md): Licensing, build isolation, security, and platform support.
+- [AI Agent Skill](https://github.com/ngdinhanh/UnityLab/blob/main/skill/unity-bridge/SKILL.md): Concise operational playbook for AI agents using UnityLab.
+- [Changelog](https://github.com/ngdinhanh/UnityLab/blob/main/CHANGELOG.md): Release history and latest performance improvements.

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Rust native unit tests
+        run: cargo test --manifest-path tools/native/Cargo.toml
+
+      - name: Build native Rust CLI binary
+        run: cargo build --release --bin unitylab --manifest-path tools/native/Cargo.toml
+
+      - name: Stage native binary for integration tests
+        shell: pwsh
+        run: Copy-Item tools/native/target/release/unitylab.exe tools/unitylab.exe -Force
+
+      - name: Build HotPatch helper
+        run: dotnet build tools/hotpatch/HotPatch.csproj -c Release -o tools/hotpatch/bin
+
+      - name: Run HotPatch .NET tests
+        run: dotnet test tools/hotpatch.tests/HotPatch.Tests.csproj -c Release
+
+      - name: Run offline Node integration tests
+        run: node tools/tests/test-fast.mjs

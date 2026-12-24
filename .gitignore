@@ -1,0 +1,23 @@
+# Local junction to current release (created by tools/unitylab.mjs when developing)
+/current
+
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Built .unitypackage archives and release artifacts
+/build/
+
+# Local per-machine state (installed game paths, local benchmarks)
+/state/
+
+# Compiled native CLI binary & Rust build outputs (built by CI / cargo build --release)
+/tools/unitylab.exe
+/tools/native/target/
+
+# HotPatch compiled binaries & temp run copies
+/tools/hotpatch/bin/
+/tools/hotpatch/obj/
+/tools/hotpatch/run/
+/tools/hotpatch.tests/bin/
+/tools/hotpatch.tests/obj/

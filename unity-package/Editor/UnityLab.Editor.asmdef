@@ -1,0 +1,42 @@
+{
+    "name": "UnityLab.Editor",
+    "rootNamespace": "UnityLab",
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "UnityLab.Runtime",
+        "UnityLab.Runtime.Ugui"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "UNITYLAB_UGUI"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "PSAUI_TMP"
+        },
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "1.0.0",
+            "define": "PSAUI_TMP"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "PSAUI_TMP_WRAPMODE"
+        }
+    ],
+    "noEngineReferences": false
+}

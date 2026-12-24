@@ -1,0 +1,32 @@
+{
+  "name": "com.unitylab.bridge",
+  "version": "1.2.0",
+  "displayName": "UnityLab",
+  "description": "Free, open-source MCP server & sub-second live Hot Reload for Unity. Drive the open Unity Editor from Claude Code, Codex, Gemini, Cursor, or CLI without manual clicks or domain-reload waits.",
+  "unity": "2021.3",
+  "license": "Apache-2.0",
+  "keywords": [
+    "mcp",
+    "ai",
+    "claude",
+    "codex",
+    "gemini",
+    "cursor",
+    "hot-reload",
+    "automation",
+    "testing",
+    "editor"
+  ],
+  "author": {
+    "name": "UnityLab Contributors",
+    "url": "https://github.com/ngdinhanh/UnityLab"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ngdinhanh/UnityLab.git",
+    "path": "unity-package"
+  },
+  "homepage": "https://github.com/ngdinhanh/UnityLab",
+  "documentationUrl": "https://github.com/ngdinhanh/UnityLab/tree/main/docs",
+  "changelogUrl": "https://github.com/ngdinhanh/UnityLab/blob/main/CHANGELOG.md"
+}

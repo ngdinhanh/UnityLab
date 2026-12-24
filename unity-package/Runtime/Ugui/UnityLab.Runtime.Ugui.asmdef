@@ -1,0 +1,26 @@
+{
+    "name": "UnityLab.Runtime.Ugui",
+    "rootNamespace": "UnityLab",
+    "references": [
+        "UnityEngine.UI",
+        "UnityLab.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR",
+        "UNITYLAB_UGUI"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "UNITYLAB_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}

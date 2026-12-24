@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Bộ biên dịch bản vá cho hot reload của bridge. Dùng Roslyn có sẵn trong bản cài Unity (đúng trình biên dịch Unity dùng,
+       không tải NuGet). Đổi bản Unity: dotnet build -p:UnityData="...\Editor\Data" -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- .NET 6: chạy được bằng dotnet.exe đi kèm mọi Editor Unity 6 (Editor/Data/NetCoreRuntime, đo 21/11: 6.0.21 ở 6000.0 và 6000.3), nên máy
+         không cài .NET vẫn vá nóng. RollForward=Major: máy có .NET mới hơn (không có 6) thì chạy bằng bản đó -->
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <!-- chỉ tiếng Anh: bỏ tài nguyên dịch của Roslyn (cs, de, ja...), bản build nhẹ hơn để đóng vào .unitypackage -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RollForward>Major</RollForward>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- TieredPGO disabled for consistent low-latency Roslyn patch compilation from the very first warm edit -->
+    <TieredPGO>false</TieredPGO>
+    <UnityData Condition="'$(UnityData)' == ''">C:\Program Files\Unity\Hub\Editor\6000.3.25f1\Editor\Data</UnityData>
+  </PropertyGroup>
+  <PropertyGroup Condition="!Exists('$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll')">
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll')">
+    <Reference Include="Microsoft.CodeAnalysis">
+      <HintPath>$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll</HintPath>
+      <Private Condition="'$(ExternalRoslyn)' == '1'">false</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp">
+      <HintPath>$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+      <Private Condition="'$(ExternalRoslyn)' == '1'">false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll')">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0" ExcludeAssets="$(ExternalRoslynExclude)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Bộ phân tích tĩnh Unity đi kèm trong repo (không tải NuGet lúc build), chép sang bin để nạp từ đĩa khi chạy -->
+    <Content Include="analyzers\Microsoft.Unity.Analyzers.dll" Link="Microsoft.Unity.Analyzers.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <UnityData Condition="'$(UnityData)' == ''">C:\Program Files\Unity\Hub\Editor\6000.3.25f1\Editor\Data</UnityData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\hotpatch\HotPatch.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="!Exists('$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll')">
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll')">
+    <Reference Include="Microsoft.CodeAnalysis">
+      <HintPath>$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp">
+      <HintPath>$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('$(UnityData)\DotNetSdkRoslyn\Microsoft.CodeAnalysis.dll')">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

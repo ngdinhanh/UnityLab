@@ -1,0 +1,3 @@
+# UnityLab: tool folder, not game code. Search tools that honor .ignore (ripgrep, fd) skip it.
+# Use the CLI help instead of reading these sources: node <UnityLab>/tools/unitylab.mjs help <command>
+*

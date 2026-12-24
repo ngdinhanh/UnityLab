@@ -1,0 +1,40 @@
+{
+  "name": "unitylab",
+  "version": "1.2.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Free, open-source MCP server, CLI, and 0.1s live Hot Reload for Unity — lets Claude Code, Codex, Gemini, and Cursor edit, playtest, and verify Unity games fast.",
+  "keywords": [
+    "unity",
+    "unity3d",
+    "unity6",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agent",
+    "claude-code",
+    "codex",
+    "gemini",
+    "cursor",
+    "hot-reload",
+    "game-development",
+    "unity-editor",
+    "automation"
+  ],
+  "homepage": "https://github.com/ngdinhanh/UnityLab#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ngdinhanh/UnityLab.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ngdinhanh/UnityLab/issues"
+  },
+  "scripts": {
+    "bridge": "node tools/unitylab.mjs",
+    "mcp": "node tools/mcp.mjs",
+    "test": "node tools/tests/test-fast.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

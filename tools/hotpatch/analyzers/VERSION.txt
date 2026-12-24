@@ -1,0 +1,9 @@
+Package: Microsoft.Unity.Analyzers
+Version: 1.28.0
+Source: https://www.nuget.org/packages/Microsoft.Unity.Analyzers/1.28.0
+Repository: https://github.com/microsoft/Microsoft.Unity.Analyzers
+Commit: fd250c39b858921df0f9479926338b0bad6259fb
+License: MIT
+Target: .NETStandard,Version=v2.0 (Microsoft.CodeAnalysis 3.11.0.0)
+Verified with: Unity 6000.3.25f1 DotNetSdkRoslyn (Microsoft.CodeAnalysis 4.3.0.0, .NET 10, InvariantGlobalization=true)
+Rules: UNT0001..UNT0046 (46 rules across 51 DiagnosticAnalyzer classes; CodeFixProvider types require Workspaces and are skipped at reflection load time)
