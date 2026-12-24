@@ -31,12 +31,7 @@ Your sponsorship directly funds:
 
 | Platform | Best For | Link |
 | --- | --- | --- |
-| **GitHub Sponsors** | Monthly or one-time (0% fee on GitHub) | [**github.com/sponsors/ngdinhanh**](https://github.com/sponsors/ngdinhanh) |
-| **Ko-fi** | Quick one-time coffee donation *(optional — add your link)* | *Coming soon / update with your Ko-fi URL* |
-| **Buy Me a Coffee** | Quick one-time support *(optional — add your link)* | *Coming soon / update with your Buy Me a Coffee URL* |
-| **PayPal / Local Bank QR** | Direct indie & Vietnam community support *(optional)* | *Drop your PayPal.me link or QR image (`docs/assets/donate-qr.png`) here* |
-
-> 💡 **Maintainer note:** Once you add your Ko-fi / Buy Me a Coffee / PayPal links here, remember to also uncomment them in [`.github/FUNDING.yml`](.github/FUNDING.yml) so they appear automatically in GitHub's **♥ Sponsor** dropdown!
+| **GitHub Sponsors** | Monthly or one-time sponsorship (0% platform fee from GitHub) | [**github.com/sponsors/ngdinhanh**](https://github.com/sponsors/ngdinhanh) |
 
 ---
 

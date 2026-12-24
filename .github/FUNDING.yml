@@ -1,8 +1,2 @@
 # Activates the native GitHub "Sponsor" button on the repository header & sidebar.
-# Replace or uncomment additional platforms once your accounts are active.
-
 github: [ngdinhanh]
-# ko_fi: your_kofi_username
-# buy_me_a_coffee: your_bmac_username
-# open_collective: unitylab
-# custom: ["https://github.com/ngdinhanh/UnityLab/blob/main/SPONSORS.md"]
