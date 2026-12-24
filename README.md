@@ -58,26 +58,6 @@ Compile, Play, click UI, step deterministic frames, assert gameplay values, capt
   <img src="docs/assets/demo-scenario.gif" alt="UnityLab One-Shot Automated Playtesting Scenario Demo" width="100%" />
 </p>
 
-<details>
-<summary>🎬 Watch the full HD demo video &amp; view the example <code>scenario</code> command</summary>
-
-- Full MP4 video: [`docs/assets/unitylab-demo.mp4`](docs/assets/unitylab-demo.mp4)
-
-```bash
-unitylab scenario --steps '[
-  {"play": true},
-  {"time": {"fixed": 60, "seed": 42}},
-  {"wait": {"frames": 5}},
-  {"click": "Canvas/HUD/StartButton"},
-  {"wait": {"until": "GameManager.Instance.IsPlaying", "timeout": 3}},
-  {"eval": "Player.Instance.Health", "expect": "100"},
-  {"shot": "play-start.png"},
-  {"stop": true}
-]'
-```
-
-</details>
-
 ---
 
 ## Quick Start
