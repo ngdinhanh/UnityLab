@@ -77,3 +77,76 @@ jobs:
           files: |
             build/UnityLab-${{ steps.ver.outputs.version }}.unitypackage
             build/SHA256SUMS.txt
+
+      - name: Sign and publish updater-feed prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UNITYLAB_RELEASE_SIGNING_KEY: ${{ secrets.UNITYLAB_RELEASE_SIGNING_KEY }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:UNITYLAB_RELEASE_SIGNING_KEY)) {
+            Write-Host "UNITYLAB_RELEASE_SIGNING_KEY secret not set; skipping signed updater-feed publish."
+            exit 0
+          }
+          $v = "${{ steps.ver.outputs.version }}"
+          $repo = "${{ github.repository }}"
+          $keyDir = Join-Path $env:RUNNER_TEMP 'ul-signing'
+          New-Item -ItemType Directory -Path $keyDir -Force | Out-Null
+          $keyFile = Join-Path $keyDir 'release-signing.pem'
+          [System.IO.File]::WriteAllText($keyFile, $env:UNITYLAB_RELEASE_SIGNING_KEY.Trim() + "`n", [System.Text.UTF8Encoding]::new($false))
+
+          node tools/release.mjs --dry-run --package "build/UnityLab-$v.unitypackage" --version "$v" --repo "$repo" --owner-dir "$keyDir"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $updateAsset = "UnityLab-$v-update.tar.gz"
+          $updatePath = "build/$updateAsset"
+          $manifestPath = "build/manifest.json"
+          $env:VERIFY_MANIFEST = $manifestPath
+          $env:VERIFY_UPDATE = $updatePath
+          $verifyScript = Join-Path $env:RUNNER_TEMP 'verify-feed.mjs'
+          @(
+            "import fs from 'node:fs';"
+            "import path from 'node:path';"
+            "import { pathToFileURL } from 'node:url';"
+            "const { verifyManifestSignature, verifyFileSignature } = await import(pathToFileURL(path.resolve('tools/updater.mjs')).href);"
+            "const m = JSON.parse(fs.readFileSync(process.env.VERIFY_MANIFEST, 'utf8'));"
+            "if (!verifyManifestSignature(m, undefined, { channel: 'release' })) throw new Error('manifest signature verification failed');"
+            "const u = m.channels.release.update;"
+            "const r = await verifyFileSignature(process.env.VERIFY_UPDATE, u.sha256, u.signature);"
+            "if (!r.ok) throw new Error('update archive signature failed: ' + r.reason);"
+            "console.log('Verified signed manifest + update archive for v' + m.version);"
+          ) -join "`n" | Set-Content -Path $verifyScript -Encoding UTF8
+          node $verifyScript
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $feedNotes = "Internal signed auto-update feed (current: ``v$v``).`n`nUsed automatically by UnityLab **Check for Updates / Update now** and ``unitylab update``. For manual downloads, use the [latest release](https://github.com/$repo/releases/latest)."
+          $ErrorActionPreference = 'Continue'
+          gh release view updater-feed --repo "$repo" 1>$null 2>$null
+          $feedExists = ($LASTEXITCODE -eq 0)
+          $ErrorActionPreference = 'Stop'
+
+          if (-not $feedExists) {
+            gh release create updater-feed "$updatePath" "$manifestPath" --repo "$repo" --prerelease --target main --title "Auto-Update Feed (internal)" --notes "$feedNotes"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            gh release upload updater-feed "$updatePath" --repo "$repo" --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release upload updater-feed "$manifestPath" --repo "$repo" --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release edit updater-feed --repo "$repo" --prerelease --title "Auto-Update Feed (internal)" --notes "$feedNotes"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $assetsJson = gh release view updater-feed --repo "$repo" --json assets | ConvertFrom-Json
+            foreach ($a in $assetsJson.assets) {
+              if ($a.name -ne $updateAsset -and $a.name -ne 'manifest.json') {
+                gh release delete-asset updater-feed $a.name --repo "$repo" --yes
+              }
+            }
+          }
+
+      - name: Clean up signing key temp dir
+        if: always()
+        shell: pwsh
+        run: |
+          $keyDir = Join-Path $env:RUNNER_TEMP 'ul-signing'
+          if (Test-Path $keyDir) { Remove-Item -Recurse -Force $keyDir }
