@@ -4,9 +4,7 @@
 
 <br />
 
-### Make Unity feel as fast as Godot for AI coding agents.
-
-**Free, Open-Source Unity MCP Server · ~0.15s Live Hot Reload · Autonomous Play-Mode Testing**
+### Fast, free Unity MCP server & live Hot Reload for AI coding agents.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Unity](https://img.shields.io/badge/Unity-2021.3_%7C_Unity_6-111827.svg?logo=unity)](#requirements--docs)
@@ -14,27 +12,23 @@
 [![CI](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml/badge.svg)](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml)
 [![Releases](https://img.shields.io/github/v/release/ngdinhanh/UnityLab?label=Release&color=0ea5e9)](https://github.com/ngdinhanh/UnityLab/releases)
 
-[Demos](#demos) · [Why UnityLab](#why-developers-switch-to-unitylab) · [Quick Start](#quick-start) · [Connect AI](#connect-your-ai) · [Docs](docs/getting-started.md) · [Support](SPONSORS.md)
+[Demos](#demos) · [Highlights](#highlights) · [Quick Start](#quick-start) · [Connect AI](#connect-your-ai) · [Docs](docs/getting-started.md) · [Support](SPONSORS.md)
 
 </div>
 
 ---
 
-## Turn Unity Into a Sub-Second Playground for AI
+## Overview
 
-AI coding agents can write Unity C# in seconds — then lose all momentum waiting 10–20 seconds for every Domain Reload, burning 7 turns just to click one menu button, or breaking scenes with raw YAML edits.
+**UnityLab** bridges AI coding assistants (**Claude Code**, **Codex**, **Gemini**, **Cursor**, and any MCP client) directly into the Unity Editor so you can iterate, playtest, and verify Unity games effortlessly — without slow reloads, manual clicking, or fragile scene edits.
 
-**UnityLab removes the friction completely.** Tell **Claude Code**, **OpenAI Codex**, **Gemini**, **Antigravity**, **Cursor**, **Windsurf**, or **VS Code** what you want — *"tune jump feel, fix the HUD overlap, and playtest level 1"* — and watch your AI edit C#, **hot-patch your running game in ~0.15 seconds without losing Play Mode state**, click through your UI at deterministic 60 FPS, snap a screenshot to visually verify the fix, and confirm zero Console errors — **all in one turn, without you touching the mouse.**
+## Highlights
 
----
-
-## Why Developers Switch to UnityLab
-
-- **⚡ Iterate at Godot Speed Inside Unity (~0.15s Live Hot Reload)** — Tweak gameplay logic, physics, UI, shaders, textures, and JSON configs *while the game is running*. No Domain Reload freezes, no lost Play state — even in Release mode.
-- **🎮 AI That Actually Plays & Verifies Your Game** — Instead of guessing whether a change works, your agent compiles, enters Play Mode, clicks real UI buttons, drives input, asserts live state, captures screenshots, and checks Console logs in **1 atomic `scenario` call**.
-- **💰 Save Tokens & Cut Wait Time by Up to 80×** — A lean **`compact` 22-tool** MCP profile (+ `unity_tools` to unlock all **39 tools** or switch to `UNITYLAB_MCP_PROFILE=full`) keeps your agent sharp and cuts 6–8 tool round-trips down to a single call.
-- **🛡️ Safe for Real Production Projects** — Path-based scene/prefab/UI editing with atomic rollback (zero broken `.unity` YAML), hidden from `git status`, completely excluded from game builds, `127.0.0.1`-only with per-project token auth, zero telemetry, and built-in multi-agent turn queuing with automatic `30s` stale-lock recovery.
-- **✨ 100% Free, Zero Setup, Always Improving** — Drop in one `.unitypackage` (zero external runtimes required), stay current with `unitylab update` (`register` & `gh-release` included), and ship commercial games freely under **Apache-2.0**.
+- **⚡ Instant Iteration** — Sub-second live Hot Reload for C# and Play-mode assets without losing Play state.
+- **🎮 Automated Playtesting** — Compile, play, interact with UI, assert state, and capture screenshots in one call.
+- **🧠 Lightweight MCP** — `compact` **22-tool** default (+ `unity_tools` for all **39 tools**, or `UNITYLAB_MCP_PROFILE=full`).
+- **🛡️ Production-Safe** — Safe scene/UI editing, clean `git status`, Editor-only, `127.0.0.1` local auth, and `30s` multi-agent turn queue recovery.
+- **✨ Free & Open Source** — Zero setup `.unitypackage`, built-in `update` / `register` / `gh-release`, continuously updated under **Apache-2.0**.
 
 <p align="center">
   <img src="docs/assets/speed-comparison.png" alt="UnityLab Speed Comparison vs Standard Unity AI Loop" width="100%" />
