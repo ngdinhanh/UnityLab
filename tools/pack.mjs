@@ -165,7 +165,13 @@ function guidOf(metaFile) {
 export function nodeRuntimeEntries(root, log) {
   if (process.env.UNITYLAB_PACK_NO_NODE === '1') { log?.('node runtime: skipped (UNITYLAB_PACK_NO_NODE=1)'); return []; }
   if (process.platform !== 'win32' || process.arch !== 'x64') throw new Error(`the bundled Node must be Windows x64; this is ${process.platform}-${process.arch} (set UNITYLAB_PACK_NO_NODE=1 to pack without it)`);
-  const lic = path.join(root, 'tools', 'third-party', `node-${process.version}-LICENSE.txt`);
+  const thirdPartyDir = path.join(root, 'tools', 'third-party');
+  let lic = path.join(thirdPartyDir, `node-${process.version}-LICENSE.txt`);
+  if (!fs.existsSync(lic) && fs.existsSync(thirdPartyDir)) {
+    const major = String(process.versions.node || '').split('.')[0];
+    const match = fs.readdirSync(thirdPartyDir).find((f) => new RegExp(`^node-v${major}\\.\\d+\\.\\d+-LICENSE\\.txt$`).test(f));
+    if (match) lic = path.join(thirdPartyDir, match);
+  }
   if (!fs.existsSync(lic)) throw new Error(`missing ${lic}: save https://raw.githubusercontent.com/nodejs/node/${process.version}/LICENSE there (it must ship with node.exe), or pack with the Node version that has one`);
   log?.(`node runtime: ${process.version} (${(fs.statSync(process.execPath).size / 1048576).toFixed(0)} MB)`);
   return [

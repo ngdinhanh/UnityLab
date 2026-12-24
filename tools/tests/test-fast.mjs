@@ -44,6 +44,13 @@ const daemon = artifactNeed(path.join(ROOT, 'tools', 'hotpatch', 'bin', 'HotPatc
   'dotnet build tools/hotpatch -o bin');
 if (daemon.warn) console.log(`! stale (running anyway, --allow-stale): ${daemon.warn}`);
 
+const hasUnity6 = (() => {
+  const hub = 'C:\\Program Files\\Unity\\Hub\\Editor';
+  if (!fs.existsSync(hub)) return false;
+  return fs.readdirSync(hub).some((d) => /^6000\./.test(d) && fs.existsSync(path.join(hub, d, 'Editor', 'Data', 'DotNetSdkRoslyn', 'csc.dll')));
+})();
+const unity6Need = hasUnity6 ? null : 'needs a local Unity 6 Editor installation';
+
 const SUITES = [
   { name: 'errcodes', file: 'test-errcodes.mjs' },
   { name: 'overview', file: 'test-overview.mjs' },
@@ -72,7 +79,7 @@ const SUITES = [
   { name: 'contract', file: 'test-contract.mjs' },
   { name: 'rap-regressions', file: 'test-rap-regressions.mjs' },
   { name: 'review-fixes', file: 'test-review-fixes.mjs', needs: daemon.need || null },
-  { name: 'opt-v2', file: 'test-opt-v2.mjs', needs: daemon.need || null },
+  { name: 'opt-v2', file: 'test-opt-v2.mjs', needs: daemon.need || unity6Need || null },
   { name: 'native-cli', file: 'test-native-cli.mjs' },
   { name: 'native-mcp', file: 'test-native-mcp.mjs' },
   { name: 'native-zero-node', file: 'test-native-zero-node.mjs' },
