@@ -3,195 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sponsor UnityLab — Free & Open-Source Unity MCP + Live Hot Reload</title>
-  <meta name="description" content="Support UnityLab, the free Apache-2.0 Unity MCP server and sub-second live Hot Reload tool for Claude Code, Codex, Gemini, and Cursor." />
+  <title>Support UnityLab</title>
+  <meta name="description" content="Optionally support UnityLab — a free, open-source Apache-2.0 Unity MCP server and live Hot Reload tool." />
   <style>
     :root {
       --bg: #0b1120;
-      --surface: rgba(15, 23, 42, 0.84);
+      --surface: rgba(15, 23, 42, 0.85);
       --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
       --cyan: #38bdf8;
-      --violet: #818cf8;
-      --pink: #f472b6;
-      --green: #34d399;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 36%),
-        radial-gradient(circle at 82% 18%, rgba(129, 140, 248, 0.16), transparent 38%),
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(129, 140, 248, 0.12), transparent 40%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
       min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
-    .hero { text-align: center; margin-bottom: 48px; }
-    .pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(244, 114, 182, 0.35);
-      background: rgba(244, 114, 182, 0.1);
-      color: #fbcfe8;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: center;
+      backdrop-filter: blur(12px);
     }
     h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      letter-spacing: -0.03em;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
       margin-bottom: 14px;
-      background: linear-gradient(120deg, #fff, #bae6fd 55%, #c7d2fe);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
     }
-    .sub {
-      max-width: 680px;
-      margin: 0 auto 28px;
+    p {
       color: var(--muted);
-      font-size: 1.08rem;
+      line-height: 1.65;
+      font-size: 15px;
+      margin-bottom: 24px;
     }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px;
-      font-weight: 600; font-size: 15px; text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.15s ease;
     }
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      background: #ea4aaa;
       color: #fff;
-      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.25);
     }
     .btn-secondary {
-      background: var(--surface);
+      background: rgba(30, 41, 59, 0.9);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover { border-color: var(--cyan); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
-      gap: 18px;
-      margin: 36px 0 48px;
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 20px;
-      backdrop-filter: blur(12px);
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .card.featured {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 36px rgba(56, 189, 248, 0.12);
-    }
-    .tier { font-size: 14px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; }
-    .price { font-size: 2rem; font-weight: 800; margin: 8px 0 12px; }
-    .price span { font-size: 14px; font-weight: 500; color: var(--muted); }
-    .card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
-    .card a {
-      text-align: center; display: block; padding: 10px 14px; border-radius: 10px;
-      text-decoration: none; font-weight: 600; font-size: 14px;
-      background: rgba(56, 189, 248, 0.12); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.28);
-    }
-    .card a:hover { background: rgba(56, 189, 248, 0.22); }
-    .section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      margin-bottom: 24px;
-    }
-    .section h2 { font-size: 1.25rem; margin-bottom: 12px; }
-    .list { list-style: none; display: grid; gap: 10px; color: var(--muted); }
-    .list li::before { content: "✔ "; color: var(--green); font-weight: 700; }
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
-    footer a { color: var(--cyan); text-decoration: none; }
+    .note a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="hero">
-      <div class="pill">♥ 100% Free &amp; Open Source · Apache-2.0</div>
-      <h1>Sponsor UnityLab</h1>
-      <p class="sub">
-        UnityLab brings sub-second live Hot Reload, 39 MCP tools, and one-shot Play-mode automation to Unity for free.
-        Your sponsorship keeps updates shipping fast and accelerates macOS &amp; Linux support.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/sponsors/ngdinhanh" target="_blank" rel="noopener">♥ Sponsor on GitHub</a>
-        <a class="btn btn-secondary" href="https://github.com/ngdinhanh/UnityLab" target="_blank" rel="noopener">⭐ Star on GitHub</a>
-      </div>
-    </header>
-
-    <section class="grid" aria-label="Sponsorship tiers">
-      <article class="card">
-        <div>
-          <div class="tier">☕ Supporter</div>
-          <div class="price">$5 <span>/ once or mo</span></div>
-          <p>Buy the maintainer a coffee and get a thank-you shoutout in release notes.</p>
-        </div>
-        <a href="https://github.com/sponsors/ngdinhanh" target="_blank" rel="noopener">Support $5</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="tier">🚀 Indie Backer</div>
-          <div class="price">$15 <span>/ month</span></div>
-          <p>Name &amp; link listed in SPONSORS.md plus priority triage on bug reports.</p>
-        </div>
-        <a href="https://github.com/sponsors/ngdinhanh" target="_blank" rel="noopener">Back Indie</a>
-      </article>
-
-      <article class="card featured">
-        <div>
-          <div class="tier">🏆 Studio Sponsor</div>
-          <div class="price">$50 <span>/ month</span></div>
-          <p>Your studio logo &amp; link featured in README.md and priority Unity version support.</p>
-        </div>
-        <a href="https://github.com/sponsors/ngdinhanh" target="_blank" rel="noopener">Sponsor as Studio</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="tier">💎 Gold Partner</div>
-          <div class="price">$150 <span>/ month</span></div>
-          <p>Top-of-README partner badge plus direct advisory for team AI + Unity pipelines.</p>
-        </div>
-        <a href="https://github.com/sponsors/ngdinhanh" target="_blank" rel="noopener">Become a Partner</a>
-      </article>
-    </section>
-
-    <section class="section">
-      <h2>What Your Sponsorship Funds</h2>
-      <ul class="list">
-        <li>Continuous updates for Unity 6, Unity 2022/2021 LTS, Claude Code, Codex, Gemini, and Cursor.</li>
-        <li>Cross-platform macOS &amp; Linux native CLI and Hot Reload development.</li>
-        <li>Automated CI testing across URP, HDRP, UI Toolkit, and the New Input System.</li>
-        <li>Keeping every single feature 100% free and Apache-2.0 forever with zero paywalls.</li>
-      </ul>
-    </section>
-
-    <section class="section">
-      <h2>Free Ways to Help</h2>
-      <ul class="list">
-        <li>Star <a href="https://github.com/ngdinhanh/UnityLab" style="color:#38bdf8;text-decoration:none">ngdinhanh/UnityLab</a> on GitHub so more developers and AI tools discover it.</li>
-        <li>Share UnityLab on r/Unity3D, X/Twitter, or your studio Slack/Discord.</li>
-        <li>Open bug reports or submit PRs (macOS/Linux help wanted!).</li>
-      </ul>
-    </section>
-
-    <footer>
-      UnityLab · Licensed under <a href="https://github.com/ngdinhanh/UnityLab/blob/main/LICENSE">Apache-2.0</a> ·
+  <main class="card">
+    <h1>Support UnityLab</h1>
+    <p>
+      UnityLab is free and open-source forever under Apache-2.0. If it helps speed up your Unity workflow,
+      you can optionally support ongoing updates and cross-platform development.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/sponsors/ngdinhanh" target="_blank" rel="noopener">♥ Support on GitHub Sponsors</a>
+      <a class="btn btn-secondary" href="https://github.com/ngdinhanh/UnityLab" target="_blank" rel="noopener">⭐ View on GitHub</a>
+    </div>
+    <p class="note">
+      Starring the repo, reporting bugs, or contributing PRs helps just as much.
       <a href="https://github.com/ngdinhanh/UnityLab/blob/main/SPONSORS.md">SPONSORS.md</a>
-    </footer>
+    </p>
   </main>
 </body>
 </html>
