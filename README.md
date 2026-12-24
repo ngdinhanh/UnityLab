@@ -12,6 +12,7 @@
 [![CI](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml/badge.svg)](https://github.com/ngdinhanh/UnityLab/actions/workflows/ci.yml)
 [![Releases](https://img.shields.io/github/v/release/ngdinhanh/UnityLab?label=Release&color=0ea5e9)](https://github.com/ngdinhanh/UnityLab/releases)
 [![UnityLab MCP server](https://glama.ai/mcp/servers/ngdinhanh/UnityLab/badges/score.svg)](https://glama.ai/mcp/servers/ngdinhanh/UnityLab)
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 [Demos](#demos) · [Highlights](#highlights) · [Quick Start](#quick-start) · [Connect AI](#connect-your-ai) · [Website & Docs](https://ngdinhanh.github.io/UnityLab/) · [Support](SPONSORS.md)
 
