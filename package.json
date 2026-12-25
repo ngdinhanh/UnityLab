@@ -1,7 +1,7 @@
 {
   "name": "unitylab",
   "mcpName": "io.github.ngdinhanh/unitylab",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "license": "Apache-2.0",
   "type": "module",
   "description": "Free, open-source ~0.15s standalone Live C# Hot Reload for Unity (no AI required) plus 39-tool Unity MCP server for Claude Code, Codex, Gemini, and Cursor.",

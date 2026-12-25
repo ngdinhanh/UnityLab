@@ -3,6 +3,6 @@ namespace UnityLab
 {
     internal static class UnityLabVersion
     {
-        public const string Version = "1.2.0";
+        public const string Version = "1.2.1";
     }
 }

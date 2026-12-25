@@ -1,6 +1,6 @@
 {
   "name": "com.unitylab.bridge",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "displayName": "UnityLab",
   "description": "Free, open-source ~0.15s standalone Live C# & Asset Hot Reload for Unity (no AI required) plus 39-tool Unity MCP server for Claude Code, Codex, Gemini, Cursor, and CLI.",
   "unity": "2021.3",

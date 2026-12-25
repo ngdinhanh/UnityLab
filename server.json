@@ -3,7 +3,7 @@
   "name": "io.github.ngdinhanh/unitylab",
   "title": "UnityLab",
   "description": "Free Apache-2.0 Unity ~0.15s Live C# Hot Reload (standalone) & 39-tool MCP server for AI agents.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://ngdinhanh.github.io/UnityLab/",
   "repository": {
     "url": "https://github.com/ngdinhanh/UnityLab",

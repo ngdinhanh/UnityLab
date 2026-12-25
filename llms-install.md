@@ -1,8 +1,8 @@
 # Installing UnityLab MCP (`io.github.ngdinhanh/unitylab`)
 
-Follow these steps to install **UnityLab v1.2.0** into a Unity project on **Windows 10/11 (x64)** and connect your AI coding assistant over stdio MCP.
+Follow these steps to install **UnityLab v1.2.1** into a Unity project and connect your AI coding assistant over stdio MCP (or use Hot Reload standalone without AI).
 
-> **Platform note:** `v1.2.0` supports **Windows 10/11 (x64)** with **Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x)**. Cross-platform support for macOS & Linux is tracked in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
+> **Platform note:** `v1.2.1` supports **Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x)**. **Windows 10/11 (x64)** supports full standalone ~0.15s Live C# Hot Reload, zero-Node native Rust CLI (`unitylab.exe`), and all 39 MCP tools. **macOS (Apple Silicon & Intel) & Linux** support the Unity Editor Bridge, all 39 MCP tools, automated playtesting, and Roslyn analysis via Node.js (`node tools/mcp.mjs`); native C# Hot Reload detour porting is tracked in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
 
 ---
 
@@ -12,7 +12,7 @@ Choose one of the three supported installation methods:
 
 ### Option A: Prebuilt `.unitypackage` *(Recommended — Zero External Dependencies)*
 
-1. Download `UnityLab-1.2.0.unitypackage` from GitHub Releases:
+1. Download `UnityLab-1.2.1.unitypackage` from GitHub Releases:
    `https://github.com/ngdinhanh/UnityLab/releases/latest`
 2. Open your Unity project and import via **Assets → Import Package → Custom Package…** (or double-click the `.unitypackage`).
 3. On import, UnityLab automatically:

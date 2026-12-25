@@ -2,6 +2,18 @@
 
 All notable changes to **UnityLab** are documented here.
 
+## [1.2.1] - 2026-12-25
+
+### Cross-Platform MCP Bridge & Packaging
+- **macOS (Apple Silicon & Intel) and Linux support** for the Unity Editor Bridge, all 39 MCP tools (`node tools/mcp.mjs`), automated Playtesting, and Roslyn C# analysis — verified automatically on 3-OS GitHub Actions CI (`windows-latest`, `macos-latest`, `ubuntu-latest`).
+- **OS-standard user data directories:** `LabSetup.cs` and `tools/state-file.mjs` now use `%LOCALAPPDATA%\UnityLab` on Windows, `~/Library/Application Support/UnityLab` on macOS, and `$XDG_DATA_HOME/UnityLab` (`~/.local/share/UnityLab`) on Linux, and automatically fall back to `node` / `dotnet` on macOS & Linux.
+- **macOS self-updater fix:** Resolved `/var` → `/private/var` symlink mismatch in `apply-update.mjs` and `release.mjs`.
+- **Signed `updater-feed` automation:** GitHub Releases now automatically sign and publish `updater-feed` (`manifest.json` + lightweight update archive) with ECDSA P-256 on every tag push.
+
+### Editor UX & Docs
+- Clarified the UnityLab Editor Release-mode banner wording to reflect v1.2's same-assembly caller repatching while still recommending Debug mode for the most reliable hot reload.
+- Added standalone (no-AI) Hot Reload guide and honest comparison table against Fast Script Reload and Hot Reload (4coder).
+
 ## [1.2.0] - 2026-12-24
 
 ### Open-Source Release (Apache-2.0)

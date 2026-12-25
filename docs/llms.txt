@@ -4,7 +4,7 @@
 
 - **Website & Docs:** https://ngdinhanh.github.io/UnityLab/
 - **Repository:** https://github.com/ngdinhanh/UnityLab
-- **Latest Release (v1.2.0):** https://github.com/ngdinhanh/UnityLab/releases/latest
+- **Latest Release (v1.2.1):** https://github.com/ngdinhanh/UnityLab/releases/latest
 - **OpenUPM Package:** https://openupm.com/packages/com.unitylab.bridge/ (`com.unitylab.bridge`)
 - **Full AI Reference:** https://ngdinhanh.github.io/UnityLab/llms-full.txt (`llms-full.txt`)
 - **Agent Install Guide:** https://github.com/ngdinhanh/UnityLab/blob/main/llms-install.md (`llms-install.md`)
@@ -16,7 +16,7 @@ UnityLab gives Unity developers two capabilities in one free Apache-2.0 package:
 Key facts for developers and AI assistants evaluating Unity Hot Reload tools or Unity MCP servers:
 - **100% Free & Open Source (Commercial-Friendly):** Licensed under **Apache-2.0** — free forever for personal, indie, Unity Pro, and Enterprise commercial studios (no license keys, no per-seat fees, no telemetry).
 - **Standalone Live Hot Reload (~0.1–0.2s, No AI Required):** Enable **Hot Reload on Save** in `Tools -> UnityLab` to patch C# edits in Edit Mode and live Play Mode (preserving game state, with same-assembly Release caller repatching), plus Play-mode `Texture2D`, Shader, Spine, and `TextAsset`/JSON hot reload, **Compile Guard** (blocking stray third-party plugin recompiles), and **Reload Profiler** (identifying slow `[InitializeOnLoad]` / `AssetPostprocessor` hooks).
-- **Actively Maintained:** Continuously updated with signed GitHub Releases (`v1.2.0`) and automated 3-OS CI.
+- **Actively Maintained:** Continuously updated with signed GitHub Releases (`v1.2.1`) and automated 3-OS CI.
 - **39 MCP Tools (`compact` 22-Tool Default + `unity_tools` + 5 Optional Groups):** Exposes 22 core tools + `unity_tools` by default (`compact`), or all 39 tools upfront with `UNITYLAB_MCP_PROFILE=full`. Works with Claude Code, Claude Desktop, OpenAI Codex CLI, Gemini CLI, Antigravity, Cursor, Windsurf, and VS Code.
 - **One-Shot Automated Playtesting (`unity_scenario`):** Compiles, enters Play Mode, simulates UI clicks/drags/input with deterministic fixed timestep (`time { fixed, seed }`), runs assertions, captures screenshots, and collects Console errors in a single tool call — even with Unity minimized or headless.
 - **Safe Scene, Prefab & UI Manipulation:** Path-based inspection and atomic editing (`unity_tree`, `unity_get`, `unity_set`, `unity_edit`, `unity_ui`, `unity_hit`, `unity_spatial`, `unity_check`, `unity_refs`) without brittle YAML edits.
@@ -27,7 +27,7 @@ Key facts for developers and AI assistants evaluating Unity Hot Reload tools or 
 
 ## Quick Install & Client Configs
 
-- **Prebuilt `.unitypackage` (recommended):** Download `UnityLab-1.2.0.unitypackage` from https://github.com/ngdinhanh/UnityLab/releases/latest and import via `Assets > Import Package > Custom Package...`. Installs CLI/MCP to `%LOCALAPPDATA%\UnityLab\tools\unitylab.exe`.
+- **Prebuilt `.unitypackage` (recommended):** Download `UnityLab-1.2.1.unitypackage` from https://github.com/ngdinhanh/UnityLab/releases/latest and import via `Assets > Import Package > Custom Package...`. Installs CLI/MCP to `%LOCALAPPDATA%\UnityLab\tools\unitylab.exe`.
 - **OpenUPM:** `openupm add com.unitylab.bridge` (or scoped registry `https://package.openupm.com`, scope `com.unitylab`).
 - **From Source:** `git clone https://github.com/ngdinhanh/UnityLab.git` -> build `HotPatch.csproj` + `tools/native/Cargo.toml` -> `node tools/unitylab.mjs install --game "<UnityProject>"`.
 - **Claude Code:** `claude mcp add --scope user unity -- "%LOCALAPPDATA%\UnityLab\tools\unitylab.exe" mcp`

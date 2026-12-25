@@ -1,6 +1,6 @@
 [package]
 name = "unitylab_native"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2021"
 license = "Apache-2.0"
 description = "Zero-dependency native CLI, MCP server, and Mono detour core for UnityLab"

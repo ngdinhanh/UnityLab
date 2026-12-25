@@ -1,10 +1,10 @@
 # UnityLab — Complete Technical Reference for AI Assistants
 
-> UnityLab (`io.github.ngdinhanh/unitylab`, v1.2.0) is a free, open-source (**Apache-2.0**) standalone ~0.15s Live C# & Asset Hot Reload tool for Unity (works with or without AI) plus a 39-tool Unity Model Context Protocol (MCP) server and CLI.
+> UnityLab (`io.github.ngdinhanh/unitylab`, v1.2.1) is a free, open-source (**Apache-2.0**) standalone ~0.15s Live C# & Asset Hot Reload tool for Unity (works with or without AI) plus a 39-tool Unity Model Context Protocol (MCP) server and CLI.
 
 - **Website:** https://ngdinhanh.github.io/UnityLab/
 - **GitHub Repository:** https://github.com/ngdinhanh/UnityLab
-- **Latest Release:** https://github.com/ngdinhanh/UnityLab/releases/latest (`UnityLab-1.2.0.unitypackage`)
+- **Latest Release:** https://github.com/ngdinhanh/UnityLab/releases/latest (`UnityLab-1.2.1.unitypackage`)
 - **OpenUPM:** https://openupm.com/packages/com.unitylab.bridge/ (`com.unitylab.bridge`)
 - **Cross-Platform Status:** Windows 10/11 (x64) supports full standalone C# Hot Reload, native Rust CLI, and all 39 MCP tools. macOS (Apple Silicon & Intel) and Linux support the Unity Editor bridge, all 39 MCP tools, automated playtesting, and Roslyn analysis via Node.js (`node tools/mcp.mjs`); native C# Hot Reload detour porting is tracked in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
 - **Supported Unity Versions:** Unity 2021.3 LTS, Unity 2022.3 LTS, Unity 6 (6000.x).
