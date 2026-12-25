@@ -27,10 +27,18 @@ export function pidAlive(pid) {
   try { process.kill(pid, 0); return true; } catch (e) { return e?.code === 'EPERM'; }
 }
 
-// Thư mục dữ liệu của UnityLab trên máy: UNITYLAB_HOME, hoặc %LOCALAPPDATA%\UnityLab (không có LOCALAPPDATA: ~/AppData/Local/UnityLab)
+// Thư mục dữ liệu của UnityLab trên máy: UNITYLAB_HOME, hoặc per-OS user data dir
+// (Windows: %LOCALAPPDATA%\UnityLab, macOS: ~/Library/Application Support/UnityLab, Linux: $XDG_DATA_HOME/UnityLab)
 export function unitylabHome() {
   const env = process.env.UNITYLAB_HOME;
   if (env && env.trim()) return path.resolve(env.trim());
+  if (process.platform === 'darwin') {
+    return path.join(os.homedir(), 'Library', 'Application Support', 'UnityLab');
+  }
+  if (process.platform !== 'win32') {
+    const xdg = process.env.XDG_DATA_HOME;
+    return path.join(xdg && xdg.trim() ? xdg.trim() : path.join(os.homedir(), '.local', 'share'), 'UnityLab');
+  }
   return path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'UnityLab');
 }
 

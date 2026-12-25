@@ -351,10 +351,10 @@ namespace UnityLab
             if (!Application.isBatchMode && s.isReleaseOpt && s.hotSupported && !s.sgHotReload)
             {
                 var optBanner = El("lab-banner");
-                var optLabel = Text(L("Release mode blocks hot reload", "Chế độ Release chặn vá nóng"), "lab-small", "lab-warnt");
+                var optLabel = Text(L("Switch to Debug for best hot reload", "Nên bật Debug để vá nóng ổn định nhất"), "lab-small", "lab-warnt");
                 optLabel.tooltip = L(
-                    "Unity's C# Code Optimization is set to Release, which inlines methods and prevents hot patching. Switch to Debug for ~0.2 s hot reload.",
-                    "Unity đang bật C# Code Optimization = Release (inline hàm nên chặn vá nóng). Chuyển về Debug để vá nóng ~0,2 s hoạt động.");
+                    "Unity's C# Code Optimization is set to Release. Same-assembly inlined callers are auto-repatched, but Debug mode ensures the most reliable ~0.2 s hot reload without cross-assembly inline fallbacks.",
+                    "Unity đang bật C# Code Optimization = Release. UnityLab có thể tự vá lại caller trong cùng assembly, nhưng chế độ Debug đảm bảo vá nóng ~0,2 s ổn định nhất không bị rơi về compile đủ.");
                 optBanner.Add(optLabel);
                 var dbgBtn = Btn(L("Switch to Debug", "Bật Debug"), () =>
                 {
@@ -604,7 +604,7 @@ namespace UnityLab
                 }, small: true);
                 optSeg.Set(s.isReleaseOpt ? 1 : 0);
                 string optSub = s.isReleaseOpt
-                    ? L("Release — blocks hot reload (methods inlined)", "Release — chặn vá nóng (hàm bị inline)")
+                    ? L("Release — partial hot reload (some methods inlined)", "Release — vá nóng hạn chế (một số hàm bị inline)")
                     : L("Debug — hot reload ready", "Debug — sẵn sàng vá nóng");
                 g1.Add(Cell(L("Code optimization", "Tối ưu biên dịch C#"), optSub, optSeg.Root,
                     tip: L("Unity must be in Debug code optimization for hot reload to patch methods reliably while playing.",

@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="VputDFV8CNbMHGPFazdlebFQb3R1RrG4ddECXjbRhEc" />
-  <title>UnityLab — Free Open-Source Unity MCP Server &amp; 0.1s Live Hot Reload</title>
-  <meta name="description" content="Free Apache-2.0 Unity MCP server, native CLI, and ~0.1s live Hot Reload for Claude Code, Claude Desktop, OpenAI Codex, Gemini, Cursor, Windsurf, and VS Code." />
+  <title>UnityLab — Free Open-Source Unity C# Hot Reload (~0.15s) &amp; Unity MCP Server</title>
+  <meta name="description" content="Free Apache-2.0 standalone Live C# &amp; Asset Hot Reload (~0.15s, no AI required) plus 39-tool Unity MCP server for Claude Code, Codex, Gemini, and Cursor." />
   <link rel="canonical" href="https://ngdinhanh.github.io/UnityLab/" />
-  <meta property="og:title" content="UnityLab — Free Open-Source Unity MCP Server &amp; 0.1s Live Hot Reload" />
-  <meta property="og:description" content="39 MCP tools, ~0.1s C# &amp; Play-mode asset Hot Reload, one-shot automated playtesting, and multi-agent turn queues for Unity 2021.3 LTS, 2022.3 LTS, and Unity 6." />
+  <meta property="og:title" content="UnityLab — Free Open-Source Unity C# Hot Reload (~0.15s) &amp; Unity MCP Server" />
+  <meta property="og:description" content="Use UnityLab standalone for ~0.15s Live C# &amp; Play-mode asset Hot Reload (no AI required), or connect Claude Code, Codex, Gemini, and Cursor via 39 MCP tools. Free Apache-2.0." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ngdinhanh.github.io/UnityLab/" />
   <meta property="og:image" content="https://ngdinhanh.github.io/UnityLab/assets/hero-banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="UnityLab — Free Open-Source Unity MCP Server &amp; 0.1s Live Hot Reload" />
-  <meta name="twitter:description" content="39 MCP tools, ~0.1s live Hot Reload, and one-shot automated playtesting for Unity. Free under Apache-2.0." />
+  <meta name="twitter:title" content="UnityLab — Free Open-Source Unity C# Hot Reload (~0.15s) &amp; Unity MCP Server" />
+  <meta name="twitter:description" content="Standalone ~0.15s live Unity C# Hot Reload (no AI required) + optional 39-tool Unity MCP server. Free under Apache-2.0." />
   <meta name="twitter:image" content="https://ngdinhanh.github.io/UnityLab/assets/hero-banner.jpg" />
   <script type="application/ld+json">
   {
@@ -24,12 +24,12 @@
         "@type": "SoftwareApplication",
         "name": "UnityLab",
         "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Windows 10, Windows 11",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
         "softwareVersion": "1.2.0",
         "url": "https://ngdinhanh.github.io/UnityLab/",
         "downloadUrl": "https://github.com/ngdinhanh/UnityLab/releases/latest",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
-        "description": "Free, open-source (Apache-2.0) Unity Model Context Protocol (MCP) server, native CLI, and ~0.1s live Hot Reload tool for AI coding agents.",
+        "description": "Free, open-source (Apache-2.0) standalone ~0.15s Live C# & Asset Hot Reload for Unity (no AI required) plus a 39-tool Unity Model Context Protocol (MCP) server for Claude Code, Codex, Gemini, and Cursor.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -54,18 +54,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is UnityLab free for commercial Unity games?",
+            "name": "Can I use UnityLab as a standalone free Unity Hot Reload tool without AI?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. UnityLab is 100% free and open-source under the Apache License 2.0 with no license keys, paywalls, or telemetry."
+              "text": "Yes. UnityLab's ~0.15s live C# Hot Reload, Play-mode Texture/Shader/TextAsset hot reload, Compile Guard, and Reload Profiler work completely standalone via Hot Reload on Save in Tools -> UnityLab, with no AI or MCP setup required."
             }
           },
           {
             "@type": "Question",
-            "name": "Which AI coding assistants and Unity versions are supported?",
+            "name": "Is UnityLab free for commercial Unity games?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "UnityLab works over stdio MCP with Claude Code, Claude Desktop, OpenAI Codex CLI, Gemini CLI, Google Antigravity, Cursor, Windsurf, and VS Code, and supports Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x) on Windows 10/11 (x64). macOS and Linux contributions are tracked in GitHub Issue #1."
+              "text": "Yes. UnityLab is 100% free and open-source under the Apache License 2.0 for indie, Unity Pro, and Enterprise teams with no license keys, paywalls, or telemetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms, AI assistants, and Unity versions are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "UnityLab supports Unity 2021.3 LTS, 2022.3 LTS, and Unity 6 (6000.x). Windows 10/11 (x64) supports full standalone C# Hot Reload, native Rust CLI, and all 39 MCP tools. macOS (Apple Silicon & Intel) and Linux support the Unity Editor bridge, all 39 MCP tools, automated playtesting, and Roslyn analysis via Node.js, while macOS/Linux C# Hot Reload detouring is tracked in GitHub Issue #1."
             }
           },
           {
@@ -259,10 +267,10 @@
 
   <main class="wrap">
     <section class="hero">
-      <img src="assets/hero-banner.jpg" alt="UnityLab — Unity MCP Server and 0.1s Live Hot Reload" />
-      <h1>Free Open-Source Unity MCP Server &amp; ~0.1s Live Hot Reload</h1>
+      <img src="assets/hero-banner.jpg" alt="UnityLab — Free Unity C# Hot Reload and Unity MCP Server" />
+      <h1>Free Open-Source Unity C# Hot Reload (~0.15s) &amp; Unity MCP Server</h1>
       <p class="lead">
-        Connect <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>OpenAI Codex</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, and <strong>VS Code</strong> directly to the Unity Editor over stdio MCP — with sub-second Hot Reload, automated Play-mode scenarios, and zero paywalls under <strong>Apache-2.0</strong>.
+        Use <strong>UnityLab</strong> standalone as a free <strong>Apache-2.0</strong> live C# &amp; Play-mode asset Hot Reload tool (no AI required — with <strong>Compile Guard</strong> and <strong>Reload Profiler</strong>), or connect <strong>Claude Code</strong>, <strong>Claude Desktop</strong>, <strong>OpenAI Codex</strong>, <strong>Gemini CLI</strong>, <strong>Antigravity</strong>, <strong>Cursor</strong>, <strong>Windsurf</strong>, and <strong>VS Code</strong> over stdio MCP with 39 tools.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/ngdinhanh/UnityLab/releases/latest">Download v1.2.0 (.unitypackage)</a>
@@ -376,11 +384,22 @@ args = ["mcp"]</code></pre>
       </ul>
     </section>
 
+    <section id="hotreload-compare">
+      <h2>Standalone Unity Hot Reload — Works With or Without AI</h2>
+      <p>
+        Need a free open-source alternative to paid Unity Hot Reload tools without touching AI or MCP? Import the <code>.unitypackage</code> and toggle <strong>Hot Reload on Save</strong> in <strong>Tools → UnityLab</strong> to live-patch C# (~0.15s), Textures, Shaders, Spine, and JSON/TextAssets during Play Mode, block stray third-party plugin recompiles with <strong>Compile Guard</strong>, and profile slow <code>[InitializeOnLoad]</code> hooks with <strong>Reload Profiler</strong>.
+      </p>
+      <p>
+        See the full side-by-side comparison against <strong>Fast Script Reload</strong> and <strong>Hot Reload (4coder)</strong> in the <a href="hot-reload.html">Hot Reload Guide</a>.
+      </p>
+    </section>
+
     <section id="requirements">
       <h2>Requirements, Cross-Platform Support &amp; License</h2>
       <p>
-        <strong>Supported in v1.2.0:</strong> Unity <strong>2021.3 LTS</strong>, <strong>2022.3 LTS</strong>, and <strong>Unity 6 (6000.x)</strong> on <strong>Windows 10/11 (x64)</strong>.
-        macOS and Linux support is open for community contributions in <a href="https://github.com/ngdinhanh/UnityLab/issues/1">GitHub Issue #1</a>.
+        <strong>Unity Versions:</strong> Unity <strong>2021.3 LTS</strong>, <strong>2022.3 LTS</strong>, and <strong>Unity 6 (6000.x)</strong>.<br />
+        <strong>Windows 10/11 (x64):</strong> Full support — standalone ~0.15s Live C# &amp; Asset Hot Reload, zero-Node native Rust CLI (<code>unitylab.exe</code>), and all 39 MCP tools.<br />
+        <strong>macOS (Apple Silicon &amp; Intel) &amp; Linux:</strong> Unity Editor Bridge, all 39 MCP tools, automated Playtesting, Roslyn analysis, and CLI via Node.js (<code>node tools/mcp.mjs</code>). Native C# Hot Reload detour porting is tracked in <a href="https://github.com/ngdinhanh/UnityLab/issues/1">GitHub Issue #1</a>.
       </p>
       <p>
         Licensed under <a href="https://github.com/ngdinhanh/UnityLab/blob/main/LICENSE">Apache-2.0</a> — 100% free for personal, indie, and commercial games.

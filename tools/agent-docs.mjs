@@ -81,14 +81,16 @@ export function setBlock(text, rel, block) {
   return crlf ? t.replace(/\n/g, '\r\n') : t;
 }
 
-// node chạy công cụ: bản đi kèm gói (<gốc công cụ>/node/node.exe, máy không cài Node) nếu có, không thì `node` trên PATH
+// node chạy công cụ: bản đi kèm gói (<gốc công cụ>/node/node.exe trên Windows) nếu có, không thì `node` trên PATH
 export function nodeFor(cli) {
+  if (process.platform !== 'win32') return null;
   const bundled = path.join(path.dirname(path.dirname(path.resolve(cli))), 'node', 'node.exe');
   return fs.existsSync(bundled) ? bundled : null;
 }
 
-// binary mỏng unitylab.exe đi kèm bản đóng gói (nằm cạnh tools/unitylab.mjs khi có thư mục node/ đi kèm)
+// binary mỏng unitylab.exe đi kèm bản đóng gói trên Windows (nằm cạnh tools/unitylab.mjs khi có thư mục node/ đi kèm)
 export function exeFor(cli) {
+  if (process.platform !== 'win32') return null;
   const bundled = path.join(path.dirname(path.resolve(cli)), 'unitylab.exe');
   return fs.existsSync(bundled) ? bundled : null;
 }

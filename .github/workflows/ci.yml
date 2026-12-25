@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  test-windows:
+    name: Windows (Rust + .NET + Node)
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
@@ -40,4 +41,30 @@ jobs:
         run: dotnet test tools/hotpatch.tests/HotPatch.Tests.csproj -c Release
 
       - name: Run offline Node integration tests
+        run: node tools/tests/test-fast.mjs
+
+  test-unix:
+    name: ${{ matrix.os }} (MCP + CLI + .NET)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build HotPatch helper
+        run: dotnet build tools/hotpatch/HotPatch.csproj -c Release -o tools/hotpatch/bin
+
+      - name: Run HotPatch .NET tests
+        run: dotnet test tools/hotpatch.tests/HotPatch.Tests.csproj -c Release
+
+      - name: Run cross-platform MCP & CLI tests
         run: node tools/tests/test-fast.mjs

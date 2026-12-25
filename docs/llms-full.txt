@@ -1,12 +1,12 @@
 # UnityLab — Complete Technical Reference for AI Assistants
 
-> UnityLab (`io.github.ngdinhanh/unitylab`, v1.2.0) is a free, open-source (**Apache-2.0**) Model Context Protocol (MCP) server, native CLI, and ~0.1–0.2s live Hot Reload engine for the Unity Editor.
+> UnityLab (`io.github.ngdinhanh/unitylab`, v1.2.0) is a free, open-source (**Apache-2.0**) standalone ~0.15s Live C# & Asset Hot Reload tool for Unity (works with or without AI) plus a 39-tool Unity Model Context Protocol (MCP) server and CLI.
 
 - **Website:** https://ngdinhanh.github.io/UnityLab/
 - **GitHub Repository:** https://github.com/ngdinhanh/UnityLab
 - **Latest Release:** https://github.com/ngdinhanh/UnityLab/releases/latest (`UnityLab-1.2.0.unitypackage`)
 - **OpenUPM:** https://openupm.com/packages/com.unitylab.bridge/ (`com.unitylab.bridge`)
-- **Cross-Platform Status:** Windows 10/11 (x64) supported in v1.2.0; macOS & Linux contributions tracked in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
+- **Cross-Platform Status:** Windows 10/11 (x64) supports full standalone C# Hot Reload, native Rust CLI, and all 39 MCP tools. macOS (Apple Silicon & Intel) and Linux support the Unity Editor bridge, all 39 MCP tools, automated playtesting, and Roslyn analysis via Node.js (`node tools/mcp.mjs`); native C# Hot Reload detour porting is tracked in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
 - **Supported Unity Versions:** Unity 2021.3 LTS, Unity 2022.3 LTS, Unity 6 (6000.x).
 
 ---
@@ -131,13 +131,16 @@ To expose all 39 tools upfront instead of the default 22-tool `compact` profile,
 
 ---
 
-## 4. Hot Reload, Compile Guard & Reload Profiler
+## 4. Standalone Hot Reload (No AI Required), Compile Guard & Reload Profiler
 
-- **Hot-patched in ~0.1–0.3s (Play state preserved):** Method/accessor/constructor body edits (including `base.X()`), adding methods/private/static fields/properties/consts/new top-level types, static initializer edits, signature changes when callers are updated, new Unity messages (`Update`/`Start`/etc.), and Release-mode inlined caller repatching.
+UnityLab's Hot Reload works completely standalone without any AI assistant or MCP configuration: import the `.unitypackage` and toggle **Hot Reload on Save** in **Tools → UnityLab**.
+
+- **Hot-patched in ~0.1–0.2s (Play state preserved):** Method/accessor/constructor body edits (including `base.X()`), adding methods/private/static fields/properties/consts/new top-level types, static initializer edits, signature changes when callers are updated, new Unity messages (`Update`/`Start`/etc.), and Release-mode same-assembly inlined caller repatching (Debug mode recommended for full reliability).
 - **Play-mode asset hot reload:** Modified `Texture2D`, Shaders, Spine assets, and `TextAsset`/JSON update in memory during Play Mode without blocking on full Unity re-imports.
 - **Automatic full Unity compile fallback:** Adding/removing/retyping `[SerializeField]` / public Inspector fields, `.asmdef` / preprocessor define changes, new `virtual`/`override` methods, Burst-compiled jobs (unless opt-in `burstFallback: true`), and struct layout changes.
 - **Compile Guard:** Opt-in per-project setting in **Tools → UnityLab → Settings** that blocks stray third-party plugin `AssetDatabase.Refresh()` / `RequestScriptCompilation()` calls from wiping active hot patches.
 - **Reload Profiler:** `unitylab profile --kind reload` measures full Domain Reloads and identifies the slowest `[InitializeOnLoad]` and `AssetPostprocessor` hooks.
+- **Comparison vs Fast Script Reload & Hot Reload (4coder):** UnityLab is Apache-2.0 free for both indie and commercial Unity Pro/Enterprise studios, adds Play-mode asset hot reload, Compile Guard, Reload Profiler, and optional MCP automation; C# detour hot reload currently requires Windows 10/11 x64 while macOS/Linux detour porting is tracked in Issue #1.
 
 ---
 
@@ -155,7 +158,8 @@ To expose all 39 tools upfront instead of the default 22-tool `compact` profile,
 
 ## 6. Frequently Asked Questions
 
-- **Is UnityLab free for commercial games?** Yes — 100% free forever under Apache-2.0, with zero license keys, paywalls, or telemetry.
+- **Can I use UnityLab purely as a free Unity Hot Reload tool without AI?** Yes — enable **Hot Reload on Save** in **Tools → UnityLab**. No AI assistant or MCP setup is required.
+- **Is UnityLab free for commercial games?** Yes — 100% free forever under Apache-2.0 (including Unity Pro & Enterprise studios), with zero license keys, paywalls, or telemetry.
 - **Does UnityLab ship inside player builds?** No. Scripts live in Editor-only assemblies and are excluded from builds; `Assets/UnityLab` is hidden via `.git/info/exclude`.
-- **What about macOS and Linux?** Currently v1.2.0 targets **Windows 10/11 (x64)**. Most of the Unity C# bridge and Node.js tooling is portable, and macOS/Linux porting of the native CLI and HotPatch runtime is open in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
+- **What about macOS and Linux?** The Unity Editor bridge, all 39 MCP tools, automated Playtesting, and Roslyn analysis work on **Windows, macOS (Apple Silicon & Intel), and Linux** via Node.js (`node tools/mcp.mjs`). Live C# detour Hot Reload and the zero-Node native Rust CLI currently target **Windows 10/11 (x64)**; macOS/Linux detour porting is open in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1).
 - **What CLI lifecycle commands exist?** `install`, `sync`, `uninstall`, `register` (register an existing install), `update` (self-update from signed GitHub Releases), and `gh-release`.

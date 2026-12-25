@@ -44,7 +44,11 @@ const daemon = artifactNeed(path.join(ROOT, 'tools', 'hotpatch', 'bin', 'HotPatc
   'dotnet build tools/hotpatch -o bin');
 if (daemon.warn) console.log(`! stale (running anyway, --allow-stale): ${daemon.warn}`);
 
+const isWin = process.platform === 'win32';
+const winNeed = isWin ? null : 'Windows-only native test (win32)';
+
 const hasUnity6 = (() => {
+  if (!isWin) return false;
   const hub = 'C:\\Program Files\\Unity\\Hub\\Editor';
   if (!fs.existsSync(hub)) return false;
   return fs.readdirSync(hub).some((d) => /^6000\./.test(d) && fs.existsSync(path.join(hub, d, 'Editor', 'Data', 'DotNetSdkRoslyn', 'csc.dll')));
@@ -58,7 +62,7 @@ const SUITES = [
   { name: 'install', file: 'test-install.mjs' },
   { name: 'state-file', file: 'test-state-file.mjs' },
   { name: 'safety', file: 'test-safety.mjs' },
-  { name: 'orphan-workers', file: 'test-orphan-workers.mjs' },
+  { name: 'orphan-workers', file: 'test-orphan-workers.mjs', needs: winNeed },
   { name: 'serve', file: 'test-serve.mjs' },
   { name: 'copied-project', file: 'test-copied-project.mjs', needs: daemon.need || null },
   { name: 'hot-token', file: 'test-hot-token.mjs', needs: daemon.need || null },
@@ -71,7 +75,7 @@ const SUITES = [
   { name: 'refs', file: 'test-refs.mjs' },
   { name: 'imagediff', file: 'test-imagediff.mjs' },
   { name: 'mcp', file: 'test-mcp.mjs' },
-  { name: 'fs-journal', file: 'test-fs-journal.mjs' },
+  { name: 'fs-journal', file: 'test-fs-journal.mjs', needs: winNeed },
   { name: 'scenario', file: 'test-scenario.mjs' },
   { name: 'lab-shared', file: 'test-lab-shared.mjs' },
   { name: 'worker', file: 'test-worker.mjs' },
@@ -80,9 +84,9 @@ const SUITES = [
   { name: 'rap-regressions', file: 'test-rap-regressions.mjs' },
   { name: 'review-fixes', file: 'test-review-fixes.mjs', needs: daemon.need || null },
   { name: 'opt-v2', file: 'test-opt-v2.mjs', needs: daemon.need || unity6Need || null },
-  { name: 'native-cli', file: 'test-native-cli.mjs' },
-  { name: 'native-mcp', file: 'test-native-mcp.mjs' },
-  { name: 'native-zero-node', file: 'test-native-zero-node.mjs' },
+  { name: 'native-cli', file: 'test-native-cli.mjs', needs: winNeed },
+  { name: 'native-mcp', file: 'test-native-mcp.mjs', needs: winNeed },
+  { name: 'native-zero-node', file: 'test-native-zero-node.mjs', needs: winNeed },
   { name: 'updater', file: 'test-updater.mjs' },
 ];
 

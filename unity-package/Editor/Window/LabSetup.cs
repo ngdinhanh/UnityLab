@@ -515,20 +515,25 @@ namespace UnityLab
         public static string NodeExe(string root)
         {
             if (root == null) return "node";
-            string bundled = Path.Combine(root, "node", "node.exe");
-            return File.Exists(bundled) ? bundled.Replace('/', Path.DirectorySeparatorChar) : "node";
+            if (Application.platform == RuntimePlatform.WindowsEditor)
+            {
+                string bundled = Path.Combine(root, "node", "node.exe");
+                if (File.Exists(bundled)) return bundled.Replace('/', Path.DirectorySeparatorChar);
+            }
+            return "node";
         }
         // theo đường dẫn CLI (<gốc>/tools/unitylab.mjs)
         public static string NodeForCli(string cli) => NodeExe(Path.GetDirectoryName(Path.GetDirectoryName(cli)));
 
-        // dotnet.exe đi kèm Editor này (Unity 6: Editor/Data/NetCoreRuntime, .NET 6): HotPatch chạy bằng nó khi máy không cài .NET
+        // dotnet đi kèm Editor này (Unity 6: Editor/Data/NetCoreRuntime, .NET 6): HotPatch chạy bằng nó khi máy không cài .NET
         public static string UnityDotnet
         {
             get
             {
                 string envDotnet = Environment.GetEnvironmentVariable("UNITYLAB_DOTNET");
                 if (!string.IsNullOrWhiteSpace(envDotnet) && File.Exists(envDotnet.Trim())) return envDotnet.Trim();
-                string f = Path.Combine(EditorApplication.applicationContentsPath, "NetCoreRuntime", "dotnet.exe");
+                string bin = Application.platform == RuntimePlatform.WindowsEditor ? "dotnet.exe" : "dotnet";
+                string f = Path.Combine(EditorApplication.applicationContentsPath, "NetCoreRuntime", bin);
                 return File.Exists(f) ? f : null;
             }
         }
@@ -542,20 +547,34 @@ namespace UnityLab
             {
                 string custom = Environment.GetEnvironmentVariable("UNITYLAB_HOME");
                 if (!string.IsNullOrWhiteSpace(custom)) return Path.GetFullPath(custom.Trim());
+                if (Application.platform == RuntimePlatform.OSXEditor)
+                {
+                    string home = Environment.GetFolderPath(Environment.SpecialFolder.Personal);
+                    return Path.Combine(home, "Library", "Application Support", "UnityLab");
+                }
+                if (Application.platform == RuntimePlatform.LinuxEditor)
+                {
+                    string xdg = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+                    string baseDir = !string.IsNullOrWhiteSpace(xdg)
+                        ? xdg.Trim()
+                        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Personal), ".local", "share");
+                    return Path.Combine(baseDir, "UnityLab");
+                }
                 return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UnityLab");
             }
         }
 
         [Serializable] class ToolsJson { public string root = null; }
 
-        // -> "repo" / "user" / null; root: thư mục chứa tools/unitylab.exe hoặc tools/mcp.mjs; version: bản công cụ (user) hoặc null
+        // -> "repo" / "user" / null; root: thư mục chứa tools/unitylab.exe (Windows) hoặc tools/mcp.mjs; version: bản công cụ (user) hoặc null
         static bool HasTools(string dir) =>
             !string.IsNullOrEmpty(dir)
-            && (File.Exists(Path.Combine(dir, "tools", "unitylab.exe")) || File.Exists(Path.Combine(dir, "tools", "mcp.mjs")));
+            && ((Application.platform == RuntimePlatform.WindowsEditor && File.Exists(Path.Combine(dir, "tools", "unitylab.exe")))
+                || File.Exists(Path.Combine(dir, "tools", "mcp.mjs")));
 
         public static string NativeExe(string root)
         {
-            if (string.IsNullOrEmpty(root)) return null;
+            if (string.IsNullOrEmpty(root) || Application.platform != RuntimePlatform.WindowsEditor) return null;
             string exe = Path.Combine(root, "tools", "unitylab.exe").Replace('/', Path.DirectorySeparatorChar);
             return File.Exists(exe) ? exe : null;
         }
@@ -1187,7 +1206,7 @@ namespace UnityLab
 
         static string NativeExeForScript(string script)
         {
-            if (string.IsNullOrEmpty(script)) return null;
+            if (string.IsNullOrEmpty(script) || Application.platform != RuntimePlatform.WindowsEditor) return null;
             string dir = Path.GetDirectoryName(script);
             if (string.IsNullOrEmpty(dir)) return null;
             string exe = Path.Combine(dir, "unitylab.exe");

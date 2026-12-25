@@ -1,6 +1,17 @@
-# Live Hot Reload, Compile Guard & Reload Profiler
+# Free Live C# Hot Reload for Unity, Compile Guard & Reload Profiler
 
-UnityLab makes iterating on Unity C# and Play-mode assets feel near-instant while staying safe and predictable.
+UnityLab includes a **standalone, free (Apache-2.0) live C# and Play-mode asset Hot Reload engine** for Unity 2021.3 LTS, 2022.3 LTS, and Unity 6.
+
+## Use UnityLab Purely for Hot Reload (No AI / No MCP Required)
+
+You do **not** need Claude, Codex, Cursor, or any MCP client to use UnityLab's Hot Reload:
+
+1. Download **`UnityLab-<version>.unitypackage`** from [GitHub Releases](https://github.com/ngdinhanh/UnityLab/releases/latest) (or install via OpenUPM: `openupm add com.unitylab.bridge`).
+2. Import into Unity and open **Tools → UnityLab**.
+3. Enable **Hot Reload on Save** (and optionally **Compile Guard** in Settings).
+4. Edit and save any `.cs` script in Visual Studio, Rider, or VS Code — UnityLab live-patches your running game in **~0.1–0.2s** without triggering a Domain Reload or losing Play Mode state.
+
+No license key, no account, no per-seat Unity Pro/Enterprise paywall, and zero telemetry.
 
 ## What Hot-Reloads Instantly (~0.1–0.2s)
 
@@ -43,3 +54,18 @@ unitylab profile --kind reload
 ```
 
 This helps you pinpoint which third-party plugin or project initializer is responsible for multi-second reload pauses.
+
+## Comparison with Other Unity Hot Reload Tools
+
+| Feature | **UnityLab** | **Fast Script Reload** | **Hot Reload (4coder)** |
+| --- | --- | --- | --- |
+| **License & Commercial Use** | **Apache-2.0** (100% free for indie, Pro & Enterprise) | Open source (MIT) | Free for Unity Personal; paid license for Pro / Enterprise |
+| **Works Standalone (No AI)** | Yes (**Hot Reload on Save** in `Tools → UnityLab`) | Yes | Yes |
+| **Live C# Method Patching** | ~0.1–0.2s in Edit & Play Mode (state preserved) | Yes (Play Mode method detouring) | Yes (sub-second live patching) |
+| **New Methods / Fields / Types** | Yes (new methods, private/static fields, helper types, signature updates) | Partial (focused mainly on method body edits) | Broad support |
+| **Release-Mode Inline Handling** | Auto-repatches same-assembly callers (Debug still recommended) | Debug recommended | Handled internally |
+| **Play-Mode Asset Hot Reload** | Yes (`Texture2D`, Shaders, Spine, `TextAsset`/JSON) | No | C# focused |
+| **Compile Guard** | Yes (blocks stray third-party plugin `Refresh`/`RequestScriptCompilation`) | No | Yes (`disableCompilingFromEditorScripts`) |
+| **Domain Reload Profiler** | Built-in (`[InitializeOnLoad]` & `AssetPostprocessor` breakdown) | No | No |
+| **Optional AI / MCP Automation** | Built-in 39-tool MCP server + Playtest scenarios | No | No |
+| **Platform Support (Hot Reload)** | Windows 10/11 x64 *(macOS/Linux C# detour in [Issue #1](https://github.com/ngdinhanh/UnityLab/issues/1); MCP bridge runs on macOS/Linux)* | Windows, macOS, Linux | Windows, macOS, Linux |
