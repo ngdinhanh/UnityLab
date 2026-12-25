@@ -210,6 +210,7 @@ await check('5. CLI flags (--if-headless, --non-interactive, --slim, --idle, --z
 
 // 6. Split Tools/ < 50 MB & --slim bridge-only .unitypackage
 await check('6a. Full source .unitypackage splits UnityLab-tools.tar.gz + UnityLab-node.tar.gz, every asset < 50 MB', () => {
+  if (process.platform !== 'win32') return; // bundles Windows x64 node.exe
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ul-pack-split-'));
   const out = path.join(tmp, 'UnityLab-test-split.unitypackage');
   const extractDir = path.join(tmp, 'extracted-tools');

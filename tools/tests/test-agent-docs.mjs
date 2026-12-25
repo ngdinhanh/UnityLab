@@ -66,6 +66,12 @@ runCase('launcher runs the CLI for its own project from any folder', () => {
   tmp.push(path.dirname(project));
   writeAgentDocs(project, CLI);
   // help status không cần Unity; UNITY_PROJECT trỏ đúng project thì 'overview' đọc được project đó
+  if (process.platform !== 'win32') {
+    const b = spawnSync('sh', [path.join(project, 'unitylab'), 'overview'], { encoding: 'utf8', cwd: os.tmpdir() });
+    assert.equal(b.status, 0, b.stdout + b.stderr);
+    assert.match(b.stdout, /Unity 6000\.3\.25f1 · Game/);
+    return 'sh';
+  }
   const r = spawnSync('cmd.exe', ['/d', '/c', path.join(project, 'unitylab.cmd'), 'overview'], { encoding: 'utf8', cwd: os.tmpdir() });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /Unity 6000\.3\.25f1 · Game/);
@@ -146,20 +152,22 @@ runCase('agents command (bridge from the .unitypackage): writes only the launche
 
 runCase('launcher uses the Node bundled with an installed package (<root>/node/node.exe) when there is one', () => {
   const { project } = fakeRepo(null); tmp.push(project);
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'unitylab-agentdocs-root-')); tmp.push(root);
-  fs.mkdirSync(path.join(root, 'tools')); fs.mkdirSync(path.join(root, 'node'));
-  fs.writeFileSync(path.join(root, 'node', 'node.exe'), '');
-  writeAgentDocs(project, path.join(root, 'tools', 'unitylab.mjs'));
-  const cmd = fs.readFileSync(path.join(project, 'unitylab.cmd'), 'utf8');
-  assert.ok(cmd.includes(`"${path.join(root, 'node', 'node.exe')}" "`), cmd);
-  assert.ok(fs.readFileSync(path.join(project, 'unitylab'), 'utf8').includes('/node/node.exe" "'), 'bash launcher');
-  // When unitylab.exe is ALSO present beside tools/unitylab.mjs in a bundled package, launchers invoke unitylab.exe
-  const pkgExe = path.join(root, 'tools', 'unitylab.exe');
-  fs.writeFileSync(pkgExe, 'MZ');
-  writeAgentDocs(project, path.join(root, 'tools', 'unitylab.mjs'));
-  assert.ok(fs.readFileSync(path.join(project, 'unitylab.cmd'), 'utf8').includes('unitylab.exe" %*'), 'cmd launcher should use unitylab.exe when present');
-  assert.ok(fs.readFileSync(path.join(project, 'unitylab'), 'utf8').includes('/tools/unitylab.exe" "$@"'), 'bash launcher should use unitylab.exe when present');
-  fs.rmSync(pkgExe);
+  if (process.platform === 'win32') {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'unitylab-agentdocs-root-')); tmp.push(root);
+    fs.mkdirSync(path.join(root, 'tools')); fs.mkdirSync(path.join(root, 'node'));
+    fs.writeFileSync(path.join(root, 'node', 'node.exe'), '');
+    writeAgentDocs(project, path.join(root, 'tools', 'unitylab.mjs'));
+    const cmd = fs.readFileSync(path.join(project, 'unitylab.cmd'), 'utf8');
+    assert.ok(cmd.includes(`"${path.join(root, 'node', 'node.exe')}" "`), cmd);
+    assert.ok(fs.readFileSync(path.join(project, 'unitylab'), 'utf8').includes('/node/node.exe" "'), 'bash launcher');
+    // When unitylab.exe is ALSO present beside tools/unitylab.mjs in a bundled package, launchers invoke unitylab.exe
+    const pkgExe = path.join(root, 'tools', 'unitylab.exe');
+    fs.writeFileSync(pkgExe, 'MZ');
+    writeAgentDocs(project, path.join(root, 'tools', 'unitylab.mjs'));
+    assert.ok(fs.readFileSync(path.join(project, 'unitylab.cmd'), 'utf8').includes('unitylab.exe" %*'), 'cmd launcher should use unitylab.exe when present');
+    assert.ok(fs.readFileSync(path.join(project, 'unitylab'), 'utf8').includes('/tools/unitylab.exe" "$@"'), 'bash launcher should use unitylab.exe when present');
+    fs.rmSync(pkgExe);
+  }
   writeAgentDocs(project, CLI); // repo: node trên PATH
   assert.match(fs.readFileSync(path.join(project, 'unitylab.cmd'), 'utf8'), /\r\nnode "/);
   // Check updated agentBlock parity with tools/agent-docs.mjs (new tools: probe, spatial, verify, recorder, mcp note)

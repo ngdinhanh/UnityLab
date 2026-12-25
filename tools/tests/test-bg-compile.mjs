@@ -1027,6 +1027,7 @@ export async function runBgCompileTests({ log = false } = {}) {
   // Ca 7 (REVIEW-4 F2 + F5 + Nhỏ 1): Khóa _chain.json (FileShare.None) ở một lượt vá rồi mở khóa -> lượt kế tiếp vẫn vá nóng và _chain.json khớp bộ nhớ;
   // sửa thân nhiều lần khi đã có slot không ghi lại _chain.json (F5); asset bị khóa đọc lỗi thì từ chối kèm tên file (Nhỏ 1)
   await runCase('7. F2/F5/Nho1: locked _chain.json recovers on next patch, body edits skip _chain.json write, and locked asset refuses with file path', async () => {
+    if (process.platform !== 'win32') return; // uses PowerShell FileShare.None Windows lock
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ulab-f2-test-'));
     const buildDir = path.join(work, '_build');
     const projDir = path.join(work, 'proj');
@@ -1216,6 +1217,7 @@ export async function runBgCompileTests({ log = false } = {}) {
   // - Nhỏ 4: hoàn tác thân hàm thường về V0 khi chỉ có chainSaveDirty (không slot, không adapter, không lỗi đọc) vẫn hoàn tác nóng
   // - Nhỏ 6: đường NeedsReload khi evalrun trả lỗi báo ngay ok: false kèm lý do thay vì nuốt lỗi chờ hết giờ
   await runCase('8. REVIEW-5: Nho2 startup order mismatch & G1 read-error persistence, Nho3 retry backoff+note, Nho4 body V0 hot revert, Nho6 evalrun error surfaced', async () => {
+    if (process.platform !== 'win32') return; // uses PowerShell FileShare.None Windows lock
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ulab-r5-test-'));
     const buildDir = path.join(work, '_build');
     const projDir = path.join(work, 'proj');

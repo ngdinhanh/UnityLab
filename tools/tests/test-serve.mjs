@@ -175,6 +175,7 @@ try {
   });
 
   await runCase('unitylab.exe parity: --print-pipe, --print-stamp, --scan parsing, --argv-file, and pipe forwarding', async () => {
+    if (process.platform !== 'win32') return 'skipped (win32 only)';
     assert.ok(fs.existsSync(EXE), `expected tools/unitylab.exe at ${EXE}`);
     const exeStamp = execFileSync(EXE, ['--print-stamp'], { encoding: 'utf8', cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
     assert.equal(exeStamp, codeStamp(), 'unitylab.exe --print-stamp must match Node codeStamp()');

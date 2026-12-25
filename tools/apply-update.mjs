@@ -1152,9 +1152,12 @@ async function main() {
   }
 }
 
+const normReal = (p) => {
+  try { return fs.realpathSync(p).toLowerCase(); } catch { return path.resolve(p).toLowerCase(); }
+};
 const isMain = typeof __UNITYLAB_APPLY_MAIN__ !== 'undefined'
   ? __UNITYLAB_APPLY_MAIN__
-  : (process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === path.resolve(fileURLToPath(import.meta.url)).toLowerCase());
+  : (process.argv[1] && normReal(process.argv[1]) === normReal(fileURLToPath(import.meta.url)));
 if (isMain) {
   main().catch((e) => {
     const asJson = process.argv.includes('--json');

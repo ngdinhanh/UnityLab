@@ -61,7 +61,7 @@ const SUITES = [
   { name: 'help', file: 'test-help.mjs' },
   { name: 'install', file: 'test-install.mjs' },
   { name: 'state-file', file: 'test-state-file.mjs' },
-  { name: 'safety', file: 'test-safety.mjs' },
+  { name: 'safety', file: 'test-safety.mjs', needs: winNeed },
   { name: 'orphan-workers', file: 'test-orphan-workers.mjs', needs: winNeed },
   { name: 'serve', file: 'test-serve.mjs' },
   { name: 'copied-project', file: 'test-copied-project.mjs', needs: daemon.need || null },
