@@ -15,6 +15,8 @@
 [![UnityLab MCP server](https://glama.ai/mcp/servers/ngdinhanh/UnityLab/badges/score.svg)](https://glama.ai/mcp/servers/ngdinhanh/UnityLab)
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ngdinhanh-unitylab-1bbffaab/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ngdinhanh-unitylab-1bbffaab)
+
 [Demos](#demos) · [Highlights](#highlights) · [Quick Start](#quick-start) · [Connect AI](#connect-your-ai) · [Website & Docs](https://ngdinhanh.github.io/UnityLab/) · [Support](SPONSORS.md)
 
 </div>
